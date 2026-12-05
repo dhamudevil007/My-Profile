@@ -1,0 +1,86 @@
+
+{
+    "name": "Dhamodharan G",
+    "title": "C# ASP.NET Developer",
+    "location": "Chennai, India",
+
+    "about": "I am a passionate software developer interested in building modern web applications using C#, ASP.NET MVC and SQL Server. I enjoy learning new technologies, solving real-world problems and creating meaningful digital experiences.",
+
+    "skills": [
+        {
+            "name": "C#",
+            "icon": "💻",
+            "category": "Programming"
+        },
+        {
+            "name": "ASP.NET MVC",
+            "icon": "⚙️",
+            "category": "Backend Development"
+        },
+        {
+            "name": "SQL Server",
+            "icon": "🗄️",
+            "category": "Database"
+        },
+        {
+            "name": "HTML5",
+            "icon": "🌐",
+            "category": "Frontend"
+        },
+        {
+            "name": "CSS3",
+            "icon": "🎨",
+            "category": "Web Design"
+        },
+        {
+            "name": "JavaScript",
+            "icon": "⚡",
+            "category": "Frontend Development"
+        },
+        {
+            "name": "jQuery",
+            "icon": "🔧",
+            "category": "JavaScript Library"
+        },
+        {
+            "name": "Git & GitHub",
+            "icon": "🐙",
+            "category": "Version Control"
+        },
+        {
+            "name": "ADO.NET",
+            "icon": "🔗",
+            "category": "Data Access"
+        }
+    ],
+
+    "projects": [
+        {
+            "name": "NewShop",
+            "category": "E-COMMERCE",
+            "icon": "🛍️",
+            "theme": "project-purple",
+            "description": "A modern online shopping website with product browsing, wishlist, cart and responsive design.",
+            "technologies": ["HTML", "CSS", "JavaScript"],
+            "link": "https://github.com/dhamudevil007"
+        },
+        {
+            "name": "QCVideo",
+            "category": "QC APPLICATION",
+            "icon": "🎥",
+            "theme": "project-blue",
+            "description": "A quality control video recording and reporting application concept.",
+            "technologies": ["C#", "ASP.NET", "SQL Server"],
+            "link": "https://github.com/dhamudevil007"
+        },
+        {
+            "name": "My Portfolio",
+            "category": "PERSONAL WEBSITE",
+            "icon": "🌐",
+            "theme": "project-orange",
+            "description": "My personal portfolio showcasing my skills, projects and professional journey.",
+            "technologies": ["HTML", "CSS", "JavaScript"],
+            "link": "https://github.com/dhamudevil007/My-Profile"
+        }
+    ]
+}
