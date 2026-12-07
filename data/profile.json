@@ -69,7 +69,7 @@
             "category": "QC APPLICATION",
             "icon": "🎥",
             "theme": "project-blue",
-            "image": "images/qcvideo-banner.png",
+            "image": "images/qcvideo-banner.png.png",
             "description": "A quality control video recording and reporting application concept.",
             "technologies": ["C#", "ASP.NET", "SQL Server"],
             "link": "https://github.com/dhamudevil007"
@@ -79,9 +79,14 @@
             "category": "PERSONAL WEBSITE",
             "icon": "🌐",
             "theme": "project-orange",
-            "image": "images/portfolio-banner.png",
+            "image": "images/portfolio-banner.png.png",
             "description": "My personal portfolio showcasing my skills, projects and professional journey.",
             "technologies": ["HTML", "CSS", "JavaScript"],
             "link": "https://github.com/dhamudevil007/My-Profile"
         }
     ]
+```[cite: 2, 10]
+
+*(Optional: If you prefer clean single extensions, you can rename those two files in GitHub to `portfolio-banner.png` and `qcvideo-banner.png` and use `"images/portfolio-banner.png"` and `"images/qcvideo-banner.png"` instead.)*[cite: 10]
+
+Commit `data/profile.json`, wait ~1 minute for GitHub Pages to rebuild, and hard-refresh (`Ctrl + Shift + R`) your live page.
