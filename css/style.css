@@ -1733,3 +1733,6 @@ a.link-session-open {
     background: rgba(12, 9, 24, 0.95);
     border-top: 1px solid var(--hairline);
 }
+.project-card[hidden] {
+    display: none;
+}
