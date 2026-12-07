@@ -253,6 +253,7 @@ textarea {
     color: transparent;
     font-style: italic;
 }
+
 .hero h2 {
     font-size: clamp(19px, 2.2vw, 24px);
     font-weight: 500;
@@ -900,6 +901,40 @@ textarea {
     border-bottom: 1px solid var(--hairline);
 }
 
+.project-filters {
+    max-width: 1140px;
+    margin: 0 auto 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--violet-border);
+    background: rgba(139, 92, 246, 0.08);
+    color: var(--text-lavender);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.filter-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--violet-glow);
+    color: var(--text-white);
+}
+
+.filter-btn.active {
+    background: var(--button-gradient);
+    border-color: rgba(192, 132, 252, 0.5);
+    color: var(--text-white);
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+}
+
 .projects-grid {
     max-width: 1140px;
     margin: 0 auto;
@@ -919,6 +954,10 @@ textarea {
     transform-style: preserve-3d;
     transition: transform 0.22s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
     will-change: transform;
+}
+
+.project-card[hidden] {
+    display: none;
 }
 
 .project-card:hover {
@@ -1031,6 +1070,80 @@ textarea {
 .project-link:hover {
     color: var(--text-white);
     transform: translateX(4px);
+}
+
+/* PROJECT DETAIL MODAL */
+.project-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(4, 3, 8, 0.78);
+    backdrop-filter: blur(10px);
+}
+
+.project-modal-backdrop[hidden] {
+    display: none;
+}
+
+.project-modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    padding: 32px;
+    border-radius: 22px;
+    background: linear-gradient(155deg, rgba(32, 24, 58, 0.98), rgba(13, 10, 24, 0.99));
+    border: 1px solid var(--violet-glow);
+    box-shadow: 0 28px 75px rgba(0, 0, 0, 0.65);
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--hairline);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-white);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    border-color: var(--violet-glow);
+    background: rgba(139, 92, 246, 0.2);
+}
+
+.modal-category {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--violet-glow);
+    text-transform: uppercase;
+}
+
+.project-modal-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    margin: 10px 0 12px;
+    color: var(--text-white);
+}
+
+.project-modal-card p {
+    color: var(--text-lavender);
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.modal-actions {
+    margin-top: 24px;
 }
 
 /* VIDEO REEL */
@@ -1218,6 +1331,28 @@ textarea {
 
 .contact-info a:hover {
     color: var(--violet-glow);
+}
+
+.copy-email-btn {
+    margin: -6px 0 22px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--violet-border);
+    background: rgba(139, 92, 246, 0.12);
+    color: var(--text-lavender);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.copy-email-btn:hover,
+.copy-email-btn.copied {
+    background: var(--button-gradient);
+    border-color: var(--violet-glow);
+    color: var(--text-white);
 }
 
 .contact-form {
@@ -1409,7 +1544,8 @@ textarea {
         height: 265px;
     }
 
-    .contact-form {
+    .contact-form,
+    .project-modal-card {
         padding: 22px;
     }
 }
@@ -1423,135 +1559,4 @@ textarea {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
-}
-/* PROJECT FILTER PILLS */
-.project-filters {
-    max-width: 1140px;
-    margin: 0 auto 32px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-}
-
-.filter-btn {
-    padding: 9px 18px;
-    border-radius: 999px;
-    border: 1px solid var(--violet-border);
-    background: rgba(139, 92, 246, 0.08);
-    color: var(--text-lavender);
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.2s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-}
-
-.filter-btn:hover {
-    transform: translateY(-2px);
-    border-color: var(--violet-glow);
-    color: var(--text-white);
-}
-
-.filter-btn.active {
-    background: var(--button-gradient);
-    border-color: rgba(192, 132, 252, 0.5);
-    color: var(--text-white);
-    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
-}
-
-/* COPY EMAIL BUTTON */
-.copy-email-btn {
-    margin: -6px 0 22px;
-    padding: 8px 15px;
-    border-radius: 999px;
-    border: 1px solid var(--violet-border);
-    background: rgba(139, 92, 246, 0.12);
-    color: var(--text-lavender);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-}
-
-.copy-email-btn:hover,
-.copy-email-btn.copied {
-    background: var(--button-gradient);
-    border-color: var(--violet-glow);
-    color: var(--text-white);
-}
-
-/* PROJECT DETAIL MODAL */
-.project-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 2000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(4, 3, 8, 0.78);
-    backdrop-filter: blur(10px);
-}
-
-.project-modal-backdrop[hidden] {
-    display: none;
-}
-
-.project-modal-card {
-    position: relative;
-    width: 100%;
-    max-width: 520px;
-    padding: 32px;
-    border-radius: 22px;
-    background: linear-gradient(155deg, rgba(32, 24, 58, 0.98), rgba(13, 10, 24, 0.99));
-    border: 1px solid var(--violet-glow);
-    box-shadow: 0 28px 75px rgba(0, 0, 0, 0.65);
-}
-
-.modal-close {
-    position: absolute;
-    top: 16px;
-    right: 18px;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid var(--hairline);
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text-white);
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.modal-close:hover {
-    border-color: var(--violet-glow);
-    background: rgba(139, 92, 246, 0.2);
-}
-
-.modal-category {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    color: var(--violet-glow);
-    text-transform: uppercase;
-}
-
-.project-modal-card h3 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 26px;
-    margin: 10px 0 12px;
-    color: var(--text-white);
-}
-
-.project-modal-card p {
-    color: var(--text-lavender);
-    font-size: 14px;
-    line-height: 1.75;
-}
-
-.modal-actions {
-    margin-top: 24px;
 }
