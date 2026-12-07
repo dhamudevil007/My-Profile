@@ -55,15 +55,16 @@
     ],
 
     "projects": [
-        {
-            "name": "NewShop",
-            "category": "E-COMMERCE",
-            "icon": "🛍️",
-            "theme": "project-purple",
-            "description": "A modern online shopping website with product browsing, wishlist, cart and responsive design.",
-            "technologies": ["HTML", "CSS", "JavaScript"],
-            "link": "https://github.com/dhamudevil007"
-        },
+     {
+    "name": "NewShop",
+    "category": "E-COMMERCE",
+    "icon": "🛍️",
+    "theme": "project-purple",
+    "image": "images/newshop.png",
+    "description": "A modern online shopping website with product browsing, wishlist, cart and responsive design.",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "link": "https://github.com/dhamudevil007"
+},
         {
             "name": "QCVideo",
             "category": "QC APPLICATION",
