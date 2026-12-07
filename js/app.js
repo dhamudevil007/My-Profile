@@ -1085,3 +1085,31 @@ document.addEventListener("DOMContentLoaded", function () {
             showPortfolioToast("Email copied to clipboard");
         });
     }
+// 16. SCROLL-REACTIVE LIGHT EFFECT FROM PAGE OPEN
+    const rootStyle = document.documentElement.style;
+    let scrollLightRaf = null;
+
+    function updateScrollLight() {
+        const scrollTop = window.scrollY || window.pageYOffset || 0;
+        const docHeight = Math.max(
+            1,
+            document.documentElement.scrollHeight - window.innerHeight
+        );
+        const progress = Math.min(1, Math.max(0, scrollTop / docHeight));
+        rootStyle.setProperty("--scroll-progress", progress.toFixed(4));
+        scrollLightRaf = null;
+    }
+
+    updateScrollLight();
+
+    window.addEventListener("scroll", function () {
+        if (!scrollLightRaf) {
+            scrollLightRaf = requestAnimationFrame(updateScrollLight);
+        }
+    }, { passive: true });
+
+    window.addEventListener("resize", function () {
+        if (!scrollLightRaf) {
+            scrollLightRaf = requestAnimationFrame(updateScrollLight);
+        }
+    }, { passive: true });
