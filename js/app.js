@@ -1,10 +1,18 @@
-/* ==========================================
-   DHAMODHARAN PORTFOLIO - MAIN JAVASCRIPT
-========================================== */
+/* =========================================================
+   LUXURY DARK × CINEMATIC × MINIMAL PORTFOLIO SCRIPT
+========================================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // 1. MOBILE NAVIGATION
+    // 1. GLASS NAVBAR SCROLL STATE
+    const navbar = document.getElementById("navbar");
+    if (navbar) {
+        window.addEventListener("scroll", function () {
+            navbar.classList.toggle("scrolled", window.scrollY > 24);
+        }, { passive: true });
+    }
+
+    // 2. MOBILE NAVIGATION
     const menuToggle = document.getElementById("menuToggle");
     const navMenu = document.getElementById("navMenu");
 
@@ -20,125 +28,148 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // 2. TYPING ANIMATION
+    // 3. TYPING EFFECT
     const typingText = document.getElementById("typingText");
-
     if (typingText) {
-        const roles = [
-            "C# Developer",
-            "ASP.NET MVC Developer",
-            "SQL Developer",
-            "Creative Thinker"
+        const phrases = [
+            "C# & .NET Systems",
+            "ASP.NET MVC Web Apps",
+            "SQL Server Workflows",
+            "Clean Digital Craft"
         ];
 
-        let roleIndex = 0;
+        let phraseIndex = 0;
         let charIndex = 0;
         let deleting = false;
 
         function typeEffect() {
-            const currentRole = roles[roleIndex];
+            const current = phrases[phraseIndex];
 
             if (!deleting) {
                 charIndex++;
-                typingText.textContent = currentRole.substring(0, charIndex);
+                typingText.textContent = current.substring(0, charIndex);
 
-                if (charIndex === currentRole.length) {
+                if (charIndex === current.length) {
                     deleting = true;
-                    setTimeout(typeEffect, 1300);
+                    setTimeout(typeEffect, 1400);
                     return;
                 }
             } else {
                 charIndex--;
-                typingText.textContent = currentRole.substring(0, charIndex);
+                typingText.textContent = current.substring(0, charIndex);
 
                 if (charIndex === 0) {
                     deleting = false;
-                    roleIndex = (roleIndex + 1) % roles.length;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
                 }
             }
 
-            setTimeout(typeEffect, deleting ? 45 : 90);
+            setTimeout(typeEffect, deleting ? 42 : 85);
         }
 
         typeEffect();
     }
 
-    // 3. CURRENT YEAR
-    const currentYear = document.getElementById("currentYear");
+    // 4. INTERACTIVE 3D HERO TILT
+    const heroStage = document.getElementById("hero3DStage");
+    const hero3DCard = document.getElementById("hero3DCard");
 
+    if (heroStage && hero3DCard) {
+        const floatingCards = hero3DCard.querySelectorAll(".floating-card");
+
+        heroStage.addEventListener("mousemove", function (event) {
+            if (window.innerWidth <= 980) return;
+
+            const rect = heroStage.getBoundingClientRect();
+            const nx = ((event.clientX - rect.left) / rect.width) - 0.5;
+            const ny = ((event.clientY - rect.top) / rect.height) - 0.5;
+
+            const rotateY = nx * 16;
+            const rotateX = ny * -14;
+
+            hero3DCard.style.transform =
+                "rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg)";
+
+            floatingCards.forEach(function (badge) {
+                const depth = Number(badge.dataset.depth) || 16;
+                const moveX = (-nx * depth).toFixed(1);
+                const moveY = (-ny * depth).toFixed(1);
+                badge.style.transform = "translate3d(" + moveX + "px, " + moveY + "px, 28px)";
+            });
+        });
+
+        heroStage.addEventListener("mouseleave", function () {
+            hero3DCard.style.transform = "rotateX(0deg) rotateY(0deg)";
+            floatingCards.forEach(function (badge) {
+                badge.style.transform = "translate3d(0px, 0px, 0px)";
+            });
+        });
+    }
+
+    // 5. CURRENT YEAR
+    const currentYear = document.getElementById("currentYear");
     if (currentYear) {
         currentYear.textContent = new Date().getFullYear();
     }
 
-    // 4. LOAD PROFILE JSON
+    // 6. SMOOTH SCROLL REVEAL
+    function observeReveals() {
+        const items = document.querySelectorAll(".reveal-item");
+
+        if (!("IntersectionObserver" in window)) {
+            items.forEach(function (el) { el.classList.add("is-revealed"); });
+            return;
+        }
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-revealed");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.14 });
+
+        items.forEach(function (el) {
+            if (!el.classList.contains("is-revealed")) {
+                observer.observe(el);
+            }
+        });
+    }
+
+    observeReveals();
+
+    // 7. LOAD PROFILE JSON
     fetch("data/profile.json")
         .then(function (response) {
             if (!response.ok) {
                 throw new Error("Profile JSON could not be loaded");
             }
-
             return response.json();
         })
         .then(function (data) {
-
-            // ABOUT DESCRIPTION
-            const aboutDescription =
-                document.getElementById("aboutDescription");
-
+            const aboutDescription = document.getElementById("aboutDescription");
             if (aboutDescription && data.about) {
                 aboutDescription.textContent = data.about;
             }
 
-            // SKILLS (only if a #skillsContainer element exists)
-            if (Array.isArray(data.skills)) {
-                const skillsContainer =
-                    document.getElementById("skillsContainer");
-
-                if (skillsContainer) {
-                    skillsContainer.innerHTML = "";
-
-                    data.skills.forEach(function (skill) {
-                        const card = document.createElement("div");
-                        card.className = "skill-card";
-
-                        const icon = document.createElement("span");
-                        icon.textContent = skill.icon || "💻";
-
-                        const heading = document.createElement("h3");
-                        heading.textContent = skill.name || "";
-
-                        const description = document.createElement("p");
-                        description.textContent = skill.category || "";
-
-                        card.append(icon, heading, description);
-                        skillsContainer.appendChild(card);
-                    });
-                }
-            }
-
-            // FEATURED PROJECTS - BOLD BANNER + 3D CARDS
             if (Array.isArray(data.projects)) {
-                const projectsContainer =
-                    document.getElementById("projectsContainer");
-
+                const projectsContainer = document.getElementById("projectsContainer");
                 if (projectsContainer) {
                     projectsContainer.innerHTML = "";
 
                     data.projects.forEach(function (project, index) {
                         const article = document.createElement("article");
-                        article.className = "project-card";
+                        article.className = "project-card reveal-item";
 
                         const banner = document.createElement("div");
-                        banner.className =
-                            "project-banner " +
-                            (project.theme || "project-purple");
+                        banner.className = "project-banner " + (project.theme || "project-purple");
 
                         const bannerTop = document.createElement("div");
                         bannerTop.className = "project-banner-top";
 
                         const number = document.createElement("span");
-                        number.textContent =
-                            "PROJECT " + String(index + 1).padStart(2, "0");
+                        number.textContent = "PROJECT " + String(index + 1).padStart(2, "0");
 
                         const category = document.createElement("small");
                         category.textContent = project.category || "PROJECT";
@@ -151,23 +182,20 @@ document.addEventListener("DOMContentLoaded", function () {
                             img.src = project.image;
                             img.alt = (project.name || "Project") + " preview";
                             img.loading = "lazy";
-                            img.addEventListener("error", function () {
-                                img.remove();
-                            });
+                            img.addEventListener("error", function () { img.remove(); });
                             banner.appendChild(img);
                         }
 
                         const icon = document.createElement("div");
                         icon.className = "project-banner-icon";
-                        icon.textContent = project.icon || "💻";
+                        icon.textContent = project.icon || "✦";
                         banner.appendChild(icon);
 
                         const heading = document.createElement("h3");
                         heading.textContent = project.name || "Untitled Project";
 
                         const description = document.createElement("p");
-                        description.textContent =
-                            project.description || "Project description";
+                        description.textContent = project.description || "Project description";
 
                         const tags = document.createElement("div");
                         tags.className = "project-tags";
@@ -182,10 +210,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         link.className = "project-link";
                         link.textContent = "View Project ↗";
 
-                        const validUrl =
-                            /^https:\/\/(github\.com|www\.github\.com)\//i
-                                .test(project.link || "");
-
+                        const validUrl = /^https:\/\/(github\.com|www\.github\.com)\//i.test(project.link || "");
                         if (validUrl) {
                             link.href = project.link;
                             link.target = "_blank";
@@ -194,90 +219,55 @@ document.addEventListener("DOMContentLoaded", function () {
                             link.href = "#contact";
                         }
 
-                        article.append(
-                            banner,
-                            heading,
-                            description,
-                            tags,
-                            link
-                        );
-
+                        article.append(banner, heading, description, tags, link);
                         projectsContainer.appendChild(article);
                     });
 
+                    observeReveals();
                     initializeProjectCards();
                 }
             }
 
             initializeSkills();
-
         })
         .catch(function (error) {
-            console.warn("Using default portfolio content:", error.message);
+            console.warn("Using fallback content:", error.message);
             initializeSkills();
         });
 
-    // 5. SKILLS DASHBOARD ANIMATION
+    // 8. SKILLS DASHBOARD ANIMATION
     function initializeSkills() {
         const dashboard = document.querySelector(".skills-dashboard");
-
-        if (!dashboard || dashboard.dataset.animated === "true") {
-            return;
-        }
+        if (!dashboard || dashboard.dataset.animated === "true") return;
 
         function animateSkills() {
             if (dashboard.dataset.animated === "true") return;
-
             dashboard.dataset.animated = "true";
             dashboard.classList.add("is-visible");
 
-            dashboard.querySelectorAll(
-                ".skill-level-item, .skill-item"
-            ).forEach(function (item) {
-                const level = Math.min(
-                    100,
-                    Math.max(0, Number(item.dataset.level) || 0)
-                );
-
-                const fill = item.querySelector(
-                    ".skill-level-fill, .skill-fill"
-                );
-
-                if (fill) {
-                    fill.style.width = level + "%";
-                }
+            dashboard.querySelectorAll(".skill-level-item").forEach(function (item) {
+                const level = Math.min(100, Math.max(0, Number(item.dataset.level) || 0));
+                const fill = item.querySelector(".skill-level-fill");
+                if (fill) fill.style.width = level + "%";
             });
 
             const gauge = dashboard.querySelector(".skill-gauge");
             const number = dashboard.querySelector(".gauge-number");
-            const progress = dashboard.querySelector(
-                ".gauge-value, .gauge-progress"
-            );
-
+            const progress = dashboard.querySelector(".gauge-value");
             if (!gauge || !number || !progress) return;
 
-            const value = Math.min(
-                100,
-                Math.max(0, Number(gauge.dataset.progress) || 0)
-            );
-
+            const value = Math.min(100, Math.max(0, Number(gauge.dataset.progress) || 0));
             const circumference = 236;
             const duration = 1800;
 
-            progress.style.strokeDashoffset =
-                circumference - (circumference * value / 100);
+            progress.style.strokeDashoffset = circumference - (circumference * value / 100);
 
             const start = performance.now();
-
             function updateCounter(now) {
                 const elapsed = Math.min(1, (now - start) / duration);
                 const eased = 1 - Math.pow(1 - elapsed, 3);
-
                 number.textContent = Math.round(value * eased);
-
-                if (elapsed < 1) {
-                    requestAnimationFrame(updateCounter);
-                }
+                if (elapsed < 1) requestAnimationFrame(updateCounter);
             }
 
             requestAnimationFrame(updateCounter);
@@ -290,87 +280,72 @@ document.addEventListener("DOMContentLoaded", function () {
                     observer.disconnect();
                 }
             }, { threshold: 0.2 });
-
             observer.observe(dashboard);
         } else {
             animateSkills();
         }
     }
 
-    // 6. FEATURED PROJECTS - 3D TILT EFFECT
+    // 9. PROJECT CARD 3D TILT
     function initializeProjectCards() {
         const cards = document.querySelectorAll(".project-card");
-
         cards.forEach(function (card) {
             if (card.dataset.tiltReady === "true") return;
             card.dataset.tiltReady = "true";
 
             card.addEventListener("mousemove", function (event) {
                 if (window.innerWidth <= 768) return;
-
                 const rect = card.getBoundingClientRect();
                 const x = event.clientX - rect.left;
                 const y = event.clientY - rect.top;
 
-                const rotateX = ((y / rect.height) - 0.5) * -14;
-                const rotateY = ((x / rect.width) - 0.5) * 14;
+                const rotateX = ((y / rect.height) - 0.5) * -10;
+                const rotateY = ((x / rect.width) - 0.5) * 10;
 
                 card.style.transform =
-                    "perspective(800px) rotateX(" +
+                    "perspective(900px) rotateX(" +
                     rotateX.toFixed(2) + "deg) rotateY(" +
-                    rotateY.toFixed(2) + "deg) translateY(-8px) scale3d(1.02, 1.02, 1.02)";
+                    rotateY.toFixed(2) + "deg) translateY(-6px)";
             });
 
             card.addEventListener("mouseleave", function () {
-                card.style.transform =
-                    "perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0) scale3d(1, 1, 1)";
+                card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)";
             });
         });
     }
 
     initializeProjectCards();
 
-    // 7. VIDEO ERROR HANDLING
+    // 10. VIDEO ERROR HANDLING
     const introVideo = document.getElementById("introVideo");
     const videoError = document.getElementById("videoError");
-
     if (introVideo && videoError) {
         introVideo.addEventListener("error", function () {
             videoError.hidden = false;
         });
     }
 
-    // 8. CONTACT FORM - EMAIL COMPOSER
+    // 11. CONTACT FORM
     const contactForm = document.getElementById("contactForm");
-
     if (contactForm) {
         contactForm.addEventListener("submit", function (event) {
             event.preventDefault();
 
-            const nameInput = document.getElementById("contactName");
-            const emailInput = document.getElementById("contactEmail");
-            const messageInput = document.getElementById("contactMessage");
+            const name = document.getElementById("contactName")?.value.trim() || "";
+            const email = document.getElementById("contactEmail")?.value.trim() || "";
+            const message = document.getElementById("contactMessage")?.value.trim() || "";
 
-            const name = nameInput ? nameInput.value.trim() : "";
-            const email = emailInput ? emailInput.value.trim() : "";
-            const message = messageInput ? messageInput.value.trim() : "";
-
-            if (!name || !email || !message) {
-                return;
-            }
+            if (!name || !email || !message) return;
 
             const recipient = "dhamodharandhamu479@gmail.com";
-            const subject = encodeURIComponent("Portfolio Contact - " + name);
+            const subject = encodeURIComponent("Portfolio Inquiry - " + name);
             const body = encodeURIComponent(
                 "Name: " + name +
                 "\nEmail: " + email +
                 "\n\nMessage:\n" + message
             );
 
-            window.location.href =
-                "mailto:" + recipient +
-                "?subject=" + subject +
-                "&body=" + body;
+            window.location.href = "mailto:" + recipient + "?subject=" + subject + "&body=" + body;
         });
     }
 
