@@ -1890,3 +1890,16 @@ main,
         height: 320px;
     }
 }
+/* PROJECT BANNER IMAGE OVERLAY POLISH */
+.project-banner:has(img) .project-banner-icon {
+    display: none;
+}
+
+.project-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(5, 4, 10, 0.58) 0%, rgba(5, 4, 10, 0.12) 48%, rgba(5, 4, 10, 0.45) 100%);
+    z-index: 1;
+    pointer-events: none;
+}
