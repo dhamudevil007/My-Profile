@@ -1128,68 +1128,58 @@ button, input, textarea {
 .skill-gauge {
     width: 220px;
     max-width: 100%;
-    height: 155px;
-    margin: 20px auto 5px;
+    aspect-ratio: 200 / 130;
+    margin: 24px auto 12px;
     position: relative;
 }
 
 .skill-gauge svg {
     width: 100%;
+    height: 100%;
+    display: block;
     overflow: visible;
 }
 
 .skill-gauge path {
     fill: none;
     stroke-width: 12;
-    stroke-linecap: butt;
+    stroke-linecap: round;
 }
 
-.gauge-bg {
-    stroke: #453951;
+.gauge-track {
+    stroke: #493c56;
 }
 
-.gauge-progress {
+.gauge-value {
     stroke: #c5ff65;
     stroke-dasharray: 236;
     stroke-dashoffset: 236;
     transition: stroke-dashoffset 1.8s ease;
-    filter: drop-shadow(0 0 6px rgba(197,255,101,.5));
 }
 
-.gauge-value {
+.gauge-center {
     position: absolute;
     left: 50%;
-    top: 75px;
+    top: 72%;
     transform: translate(-50%, -50%);
     text-align: center;
     white-space: nowrap;
 }
 
-.gauge-value strong {
+.gauge-center strong {
     display: block;
-    font-size: 38px;
-    color: #fff;
+    font-size: 36px;
+    line-height: 1.1;
+    color: #ffffff;
 }
 
-.gauge-value small {
-    color: #bca9d5;
+.gauge-center small {
+    display: block;
+    margin-top: 4px;
     font-size: 9px;
     letter-spacing: 1.5px;
+    color: #bba9d3;
 }
-
-.gauge-footer {
-    display: flex;
-    justify-content: space-between;
-    border-top: 1px solid #44364f;
-    padding-top: 15px;
-    color: #b8afc5;
-    font-size: 12px;
-}
-
-.gauge-footer strong {
-    color: #c5ff65;
-}
-
 /* TECHNICAL SKILLS */
 
 .skill-list {
