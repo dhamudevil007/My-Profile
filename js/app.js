@@ -12,6 +12,105 @@ document.addEventListener("DOMContentLoaded", function () {
         }, { passive: true });
     }
 
+   // 14. LINK OPEN-TO-CLOSE SESSION ANIMATION
+    const linkTransitionBar = document.getElementById("linkTransitionBar");
+    const linkSessionBackdrop = document.getElementById("linkSessionBackdrop");
+    const linkSessionTitle = document.getElementById("linkSessionTitle");
+    const linkSessionUrl = document.getElementById("linkSessionUrl");
+    const linkSessionFrame = document.getElementById("linkSessionFrame");
+    const linkSessionExternal = document.getElementById("linkSessionExternal");
+    const closeLinkSessionBtn = document.getElementById("closeLinkSessionBtn");
+
+    let activeLinkAnchor = null;
+
+    function startLinkSessionBar() {
+        if (!linkTransitionBar) return;
+        linkTransitionBar.classList.remove("is-closing", "is-session-active", "is-running");
+        void linkTransitionBar.offsetWidth;
+        linkTransitionBar.classList.add("is-running");
+
+        requestAnimationFrame(function () {
+            linkTransitionBar.classList.add("is-session-active");
+        });
+    }
+
+    function stopLinkSessionBar() {
+        if (!linkTransitionBar) return;
+        linkTransitionBar.classList.remove("is-running", "is-session-active");
+        linkTransitionBar.classList.add("is-closing");
+        setTimeout(function () {
+            linkTransitionBar.classList.remove("is-closing");
+        }, 320);
+    }
+
+    function closeLinkSession() {
+        if (activeLinkAnchor) {
+            activeLinkAnchor.classList.remove("link-session-open");
+            activeLinkAnchor = null;
+        }
+        if (linkSessionFrame) {
+            linkSessionFrame.src = "about:blank";
+        }
+        if (linkSessionBackdrop) {
+            linkSessionBackdrop.hidden = true;
+        }
+        stopLinkSessionBar();
+    }
+
+    function openExternalLinkSession(anchor) {
+        const href = anchor.getAttribute("href") || "";
+        if (!linkSessionBackdrop || !href) return;
+
+        if (activeLinkAnchor) {
+            activeLinkAnchor.classList.remove("link-session-open");
+        }
+        activeLinkAnchor = anchor;
+        activeLinkAnchor.classList.add("link-session-open");
+
+        const label = (anchor.textContent || "External Link").replace("↗", "").trim();
+        if (linkSessionTitle) linkSessionTitle.textContent = "Session Active · " + label;
+        if (linkSessionUrl) linkSessionUrl.textContent = href;
+        if (linkSessionExternal) linkSessionExternal.href = href;
+        if (linkSessionFrame) linkSessionFrame.src = href;
+
+        linkSessionBackdrop.hidden = false;
+        startLinkSessionBar();
+        closeLinkSessionBtn?.focus();
+    }
+
+    document.addEventListener("click", function (event) {
+        const anchor = event.target.closest("a[href]");
+        if (!anchor) return;
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            return;
+        }
+
+        const href = (anchor.getAttribute("href") || "").trim();
+        if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) {
+            return;
+        }
+
+        if (anchor.id === "linkSessionExternal") {
+            startLinkSessionBar();
+            return;
+        }
+
+        event.preventDefault();
+        openExternalLinkSession(anchor);
+    });
+
+    closeLinkSessionBtn?.addEventListener("click", closeLinkSession);
+    linkSessionBackdrop?.addEventListener("click", function (event) {
+        if (event.target === linkSessionBackdrop) {
+            closeLinkSession();
+        }
+    });
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && linkSessionBackdrop && !linkSessionBackdrop.hidden) {
+            closeLinkSession();
+        }
+    });
+
    // PROJECT FILTERING & DETAIL MODAL
 const filterButtons = document.querySelectorAll(".filter-btn");
 const projectModal = document.getElementById("projectModal");
