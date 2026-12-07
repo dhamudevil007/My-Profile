@@ -257,3 +257,93 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
+/* =========================================
+   DHAMU.DEV - SKILLS DASHBOARD ANIMATION
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const dashboard = document.querySelector(".skills-dashboard");
+
+    if (!dashboard) return;
+
+    let animated = false;
+
+    function animateSkills() {
+
+        if (animated) return;
+
+        animated = true;
+        dashboard.classList.add("is-visible");
+
+        // Animate horizontal skill bars
+        document.querySelectorAll(
+            ".skills-dashboard .skill-item"
+        ).forEach(function (item) {
+
+            const level = Number(item.dataset.level) || 0;
+            const fill = item.querySelector(".skill-fill");
+
+            if (fill) {
+                fill.style.width = Math.min(100, Math.max(0, level)) + "%";
+            }
+        });
+
+        // Animate circular gauge
+        const gauge = dashboard.querySelector(".skill-gauge");
+        const number = dashboard.querySelector(".gauge-number");
+        const progress = dashboard.querySelector(".gauge-progress");
+
+        if (gauge && number && progress) {
+
+            const value = Number(gauge.dataset.progress) || 0;
+            const safeValue = Math.min(100, Math.max(0, value));
+
+            const circumference = 236;
+
+            progress.style.strokeDashoffset =
+                circumference - (circumference * safeValue / 100);
+
+            let current = 0;
+
+            const counter = setInterval(function () {
+
+                current++;
+
+                number.textContent = current;
+
+                if (current >= safeValue) {
+                    clearInterval(counter);
+                }
+
+            }, 1800 / Math.max(safeValue, 1));
+        }
+    }
+
+    // Start animation when dashboard enters screen
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+                    animateSkills();
+                    observer.disconnect();
+                }
+
+            });
+
+        }, {
+            threshold: 0.2
+        });
+
+        observer.observe(dashboard);
+
+    } else {
+        animateSkills();
+    }
+
+});
+
