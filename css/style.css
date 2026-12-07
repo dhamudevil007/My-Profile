@@ -1390,3 +1390,283 @@ button, input, textarea {
         padding: 9px 11px;
     }
 }
+
+/* ===== DHAMU SKILLS DASHBOARD ===== */
+
+.skills-dashboard {
+    background: radial-gradient(ellipse at top right,
+        rgba(130,70,220,.18), transparent 55%);
+}
+
+.skills-dashboard-grid {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 22px;
+}
+
+.skill-panel {
+    padding: 25px;
+    border-radius: 22px;
+    background: linear-gradient(145deg,#251b38,#110d1c);
+    border: 1px solid rgba(180,130,255,.22);
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+    transition: .3s;
+}
+
+.skill-panel:hover {
+    transform: translateY(-5px);
+    border-color: #a879ed;
+}
+
+.skill-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.skill-panel-label {
+    color: #bd9aff;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    font-weight: 700;
+}
+
+.skill-panel-heading h3 {
+    font-size: 19px;
+    margin-top: 9px;
+    color: white;
+}
+
+.skill-live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #c5ff65;
+    box-shadow: 0 0 15px #c5ff65;
+}
+
+/* Circular gauge */
+
+.skill-gauge {
+    width: 220px;
+    max-width: 100%;
+    height: 155px;
+    margin: 20px auto 5px;
+    position: relative;
+}
+
+.skill-gauge svg {
+    width: 100%;
+}
+
+.skill-gauge path {
+    fill: none;
+    stroke-width: 12;
+}
+
+.gauge-track {
+    stroke: #493c56;
+}
+
+.gauge-value {
+    stroke: #c5ff65;
+    stroke-dasharray: 236;
+    stroke-dashoffset: 236;
+    transition: stroke-dashoffset 1.8s ease;
+}
+
+.gauge-center {
+    position: absolute;
+    top: 75px;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.gauge-center strong {
+    font-size: 38px;
+    color: white;
+}
+
+.gauge-center small {
+    display: block;
+    font-size: 9px;
+    color: #bba9d3;
+}
+
+.gauge-caption {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 15px;
+    border-top: 1px solid #493c56;
+    color: #c0b4ce;
+    font-size: 12px;
+}
+
+.gauge-caption strong {
+    color: #c5ff65;
+}
+
+/* Skill progress bars */
+
+.skill-level-list {
+    margin-top: 24px;
+}
+
+.skill-level-item {
+    margin-bottom: 19px;
+}
+
+.skill-level-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: #eee3fa;
+    font-size: 13px;
+}
+
+.skill-level-info strong {
+    color: #c5ff65;
+}
+
+.skill-level-track {
+    height: 8px;
+    border-radius: 20px;
+    background: #40344c;
+    overflow: hidden;
+}
+
+.skill-level-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#9657f5,#c5ff65);
+    transition: width 1.5s ease;
+}
+
+/* Activity chart */
+
+.activity-panel,
+.tools-panel {
+    grid-column: span 2;
+}
+
+.activity-period {
+    background: #c5ff65;
+    color: #171020;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.activity-summary {
+    margin-top: 22px;
+}
+
+.activity-summary strong {
+    display: block;
+    font-size: 38px;
+    color: #d5aaff;
+}
+
+.activity-summary span {
+    font-size: 12px;
+    color: #b8a9c8;
+}
+
+.activity-bars {
+    height: 170px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 12px;
+    margin-top: 22px;
+    border-bottom: 1px solid #59466c;
+}
+
+.activity-day {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.activity-bar {
+    width: min(30px,65%);
+    height: var(--bar-height);
+    border-radius: 9px 9px 2px 2px;
+    background: linear-gradient(180deg,#d8a2ff,#9348ed);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 1.2s ease;
+}
+
+.skills-dashboard.is-visible .activity-bar {
+    transform: scaleY(1);
+}
+
+.activity-day small {
+    color: #d0c1df;
+    font-size: 9px;
+    padding-bottom: 8px;
+}
+
+.activity-disclaimer {
+    color: #a99ab9;
+    font-size: 10px;
+    margin-top: 15px;
+}
+
+/* Technology tags */
+
+.technology-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.technology-tags span {
+    padding: 10px 15px;
+    border-radius: 9px;
+    color: #e0caff;
+    background: rgba(155,90,255,.13);
+    border: 1px solid rgba(180,130,255,.25);
+    font-size: 12px;
+    transition: .3s;
+}
+
+.technology-tags span:hover {
+    background: #c5ff65;
+    color: #171020;
+    transform: translateY(-3px);
+}
+
+@media(max-width:768px) {
+    .skills-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-panel,
+    .tools-panel {
+        grid-column: span 1;
+    }
+
+    .skill-panel {
+        padding: 20px;
+    }
+
+    .activity-bars {
+        height: 145px;
+        gap: 6px;
+    }
+}
