@@ -1,28 +1,26 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Dhamodharan | C# Developer Portfolio</title>
+    <title>Dhamodharan G | C# &amp; ASP.NET Developer</title>
 
-    <meta name="description" content="Dhamodharan - C# ASP.NET MVC Developer Portfolio. Explore my skills, projects and developer journey.">
+    <meta name="description" content="Dhamodharan G - C# ASP.NET MVC Developer Portfolio. Luxury dark editorial showcase of skills, projects and engineering journey.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/app.js"></script>
+    <script src="js/app.js" defer></script>
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
-    <header class="navbar">
-        <a href="#home" class="logo">D<span>.</span></a>
+    <!-- GLASS NAVIGATION -->
+    <header class="navbar" id="navbar">
+        <a href="#home" class="logo">DHAMODHARAN<span>.</span></a>
 
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
             ☰
@@ -33,97 +31,96 @@
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
-            <a href="#experience">Experience</a>
-            <a href="#contact" class="nav-contact">Let's Talk ↗</a>
+            <a href="#experience">Journey</a>
+            <a href="#contact" class="nav-contact">Inquire ↗</a>
         </nav>
     </header>
 
     <main>
 
-        <!-- HERO SECTION -->
+        <!-- INTERACTIVE 3D HERO -->
         <section class="hero section" id="home">
 
-            <div class="hero-content">
+            <div class="hero-content reveal-item">
 
                 <div class="availability">
                     <span class="status-dot"></span>
-                    Welcome to my portfolio
+                    <span>CHENNai, INDIA · AVAILABLE FOR OPPORTUNITIES</span>
                 </div>
 
-                <p class="hero-intro">HELLO, I'M</p>
+                <p class="hero-intro">SOFTWARE ENGINEER</p>
 
                 <h1>
-                    DHAMODHARAN
-                    <span class="hero-gradient">G.</span>
+                    Dhamodharan <span class="hero-accent">G.</span>
                 </h1>
 
                 <h2>
-                    I'm a <span id="typingText">C# Developer</span>
+                    Crafting <span id="typingText">C# &amp; .NET Systems</span>
                 </h2>
 
                 <p class="hero-description">
-                    I build creative, modern and user-friendly applications.
-                    Passionate about C#, ASP.NET MVC, SQL Server and
-                    creating meaningful digital experiences.
+                    Building structured, reliable web and database applications with
+                    C#, ASP.NET MVC, and SQL Server—focused on clean architecture,
+                    precision, and refined digital craftsmanship.
                 </p>
 
                 <div class="hero-buttons">
                     <a href="#projects" class="btn btn-primary">
-                        Explore My Work ↗
+                        Selected Work ↗
                     </a>
-
                     <a href="#contact" class="btn btn-outline">
-                        Contact Me
+                        Get in Touch
                     </a>
                 </div>
 
                 <div class="hero-socials">
-                    <a href="https://github.com/dhamudevil007"
-                       target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-
-                    <a href="https://www.linkedin.com/"
-                       target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                    <a href="https://github.com/dhamudevil007" target="_blank" rel="noopener noreferrer">
+                        GitHub ↗
+                    </a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+                        LinkedIn ↗
+                    </a>
                 </div>
 
             </div>
 
-            <div class="hero-image-area">
+            <div class="hero-image-area reveal-item" id="hero3DStage">
+                <div class="hero-halo outer-halo"></div>
+                <div class="hero-halo inner-halo"></div>
 
-                <div class="hero-circle circle-one"></div>
-                <div class="hero-circle circle-two"></div>
+                <div class="hero-3d-frame" id="hero3DCard">
+                    <div class="profile-card">
+                        <img src="images/profile.jpg"
+                             alt="Dhamodharan G portrait"
+                             class="profile-image"
+                             onerror="this.style.display='none';document.getElementById('profileFallback').style.display='flex';">
 
-                <div class="profile-card">
-                    <img src="images/profile.jpg"
-                         alt="Dhamodharan profile photo"
-                         class="profile-image"
-                         onerror="this.style.display='none';document.getElementById('profileFallback').style.display='flex';">
+                        <div id="profileFallback" class="profile-fallback">
+                            DG
+                        </div>
 
-                    <div id="profileFallback" class="profile-fallback">
-                        D
+                        <div class="profile-card-label">
+                            <span>✦</span>
+                            C# &amp; ASP.NET MVC
+                        </div>
                     </div>
 
-                    <div class="profile-card-label">
-                        <span>✦</span>
-                        Creative Developer
+                    <div class="floating-card floating-top" data-depth="24">
+                        <span class="badge-tag">01</span>
+                        <div>
+                            <strong>Backend &amp; MVC</strong>
+                            <small>C# · .NET · SQL Server</small>
+                        </div>
+                    </div>
+
+                    <div class="floating-card floating-bottom" data-depth="-20">
+                        <span class="badge-tag">02</span>
+                        <div>
+                            <strong>Clean Craft</strong>
+                            <small>Maintainable &amp; Scalable</small>
+                        </div>
                     </div>
                 </div>
-
-                <div class="floating-card floating-top">
-                    <span>💻</span>
-                    <div>
-                        <strong>C# Developer</strong>
-                        <small>Building Solutions</small>
-                    </div>
-                </div>
-
-                <div class="floating-card floating-bottom">
-                    <span>🚀</span>
-                    <div>
-                        <strong>Always Learning</strong>
-                        <small>Growing Every Day</small>
-                    </div>
-                </div>
-
             </div>
 
             <div class="hero-scroll">SCROLL TO EXPLORE ↓</div>
@@ -133,82 +130,77 @@
         <!-- ABOUT SECTION -->
         <section class="section about-section" id="about">
 
-            <div class="section-heading">
-                <span class="section-label">01 / ABOUT ME</span>
-                <h2>Get to Know <span class="gradient-text">Me</span></h2>
-                <p>A little introduction about who I am and what I do.</p>
+            <div class="section-heading reveal-item">
+                <span class="section-label">01 · PROFILE</span>
+                <h2>Quiet Precision <span class="gold-text">&amp; Purpose</span></h2>
+                <p>Thoughtful engineering behind modern web and data workflows.</p>
             </div>
 
             <div class="about-grid">
 
-                <div class="about-image-card">
+                <div class="about-image-card reveal-item">
                     <img src="images/profile.jpg"
-                         alt="Dhamodharan"
+                         alt="Dhamodharan G"
                          onerror="this.style.display='none';">
                     <div class="about-image-overlay">
-                        <span>PASSIONATE DEVELOPER</span>
+                        <span>DHAMODHARAN G · DEVELOPER</span>
                     </div>
                 </div>
 
-                <div class="about-content">
-
-                    <h3>Turning Ideas Into Digital Experiences.</h3>
+                <div class="about-content reveal-item">
+                    <h3>Turning Complex Logic Into Seamless Experiences.</h3>
 
                     <p id="aboutDescription">
-                        I am a passionate software developer interested in
-                        building modern applications using C# and ASP.NET.
-                        I enjoy learning new technologies and solving
-                        real-world problems through coding.
+                        I am a software developer focused on building modern web
+                        applications using C#, ASP.NET MVC, and SQL Server. I value
+                        clarity, structured code, and continuous technical growth.
                     </p>
 
                     <div class="about-details">
                         <div>
-                            <span>Name</span>
+                            <span>NAME</span>
                             <strong>Dhamodharan G</strong>
                         </div>
-
                         <div>
-                            <span>Role</span>
-                            <strong>C# ASP.NET Developer</strong>
+                            <span>SPECIALIZATION</span>
+                            <strong>C# &amp; ASP.NET MVC</strong>
                         </div>
-
                         <div>
-                            <span>Location</span>
+                            <span>BASE</span>
                             <strong>Chennai, India</strong>
                         </div>
-
                         <div>
-                            <span>Interests</span>
-                            <strong>Coding & Technology</strong>
+                            <span>FOCUS</span>
+                            <strong>Web, APIs &amp; SQL Server</strong>
                         </div>
                     </div>
 
                     <a href="#contact" class="btn btn-primary">
-                        Let's Connect ↗
+                        Start a Conversation ↗
                     </a>
-
                 </div>
 
             </div>
+
         </section>
 
         <!-- SKILLS ANALYTICS DASHBOARD -->
         <section class="section skills-section skills-dashboard" id="skills">
 
-            <div class="section-heading">
-                <span class="section-label">02 / MY EXPERTISE</span>
-                <h2>Skills <span class="gradient-text">& Analytics</span></h2>
-                <p>My technical knowledge, development progress and learning journey.</p>
+            <div class="section-heading reveal-item">
+                <span class="section-label">02 · CAPABILITIES</span>
+                <h2>Skills <span class="gold-text">&amp; Metrics</span></h2>
+                <p>Core technologies, proficiency levels, and weekly study rhythm.</p>
             </div>
 
             <div class="skills-dashboard-grid">
 
                 <!-- OVERALL SKILL LEVEL -->
-                <article class="skill-panel overall-panel">
+                <article class="skill-panel overall-panel reveal-item">
                     <div class="skill-panel-heading">
                         <div>
-                            <span class="skill-panel-label">OVERALL SKILL LEVEL</span>
-                            <h3>Development Progress</h3>
+                            <span class="skill-panel-label">COMPOSITE INDEX</span>
+                            <h3>Overall Proficiency</h3>
                         </div>
                         <span class="skill-live-dot" aria-label="Active"></span>
                     </div>
@@ -228,17 +220,17 @@
                     </div>
 
                     <div class="gauge-caption">
-                        <span>Learning progress</span>
+                        <span>Growth trajectory</span>
                         <strong>78%</strong>
                     </div>
                 </article>
 
                 <!-- TECHNICAL SKILL LEVELS -->
-                <article class="skill-panel technical-panel">
+                <article class="skill-panel technical-panel reveal-item">
                     <div class="skill-panel-heading">
                         <div>
-                            <span class="skill-panel-label">TECHNICAL EXPERTISE</span>
-                            <h3>My Skill Levels</h3>
+                            <span class="skill-panel-label">CORE STACK</span>
+                            <h3>Technical Depth</h3>
                         </div>
                         <span class="skill-panel-symbol" aria-hidden="true">✦</span>
                     </div>
@@ -277,22 +269,22 @@
                 </article>
 
                 <!-- WEEKLY LEARNING ACTIVITY -->
-                <article class="skill-panel activity-panel">
+                <article class="skill-panel activity-panel reveal-item">
                     <div class="skill-panel-heading">
                         <div>
-                            <span class="skill-panel-label">DEVELOPMENT ACTIVITY</span>
-                            <h3>Weekly Learning Activity</h3>
+                            <span class="skill-panel-label">CADENCE</span>
+                            <h3>Weekly Practice</h3>
                         </div>
                         <span class="activity-period">SAMPLE WEEK</span>
                     </div>
 
                     <div class="activity-summary">
-                        <strong>24.5</strong>
-                        <span>sample learning hours</span>
+                        <strong>24.5h</strong>
+                        <span>sample weekly practice hours</span>
                     </div>
 
                     <div class="activity-bars" role="img"
-                         aria-label="Illustrative weekly learning activity chart">
+                         aria-label="Weekly practice activity chart">
                         <div class="activity-day"><span class="activity-bar" style="--bar-height:45%"></span><small>MON</small></div>
                         <div class="activity-day"><span class="activity-bar" style="--bar-height:70%"></span><small>TUE</small></div>
                         <div class="activity-day"><span class="activity-bar" style="--bar-height:55%"></span><small>WED</small></div>
@@ -301,15 +293,15 @@
                         <div class="activity-day"><span class="activity-bar" style="--bar-height:95%"></span><small>SAT</small></div>
                         <div class="activity-day"><span class="activity-bar" style="--bar-height:40%"></span><small>SUN</small></div>
                     </div>
-                    <p class="activity-disclaimer">Illustrative values — replace with your actual weekly learning hours.</p>
+                    <p class="activity-disclaimer">Illustrative figures — customize with your weekly hours.</p>
                 </article>
 
                 <!-- TOOLS AND TECHNOLOGIES -->
-                <article class="skill-panel tools-panel">
+                <article class="skill-panel tools-panel reveal-item">
                     <div class="skill-panel-heading">
                         <div>
-                            <span class="skill-panel-label">MY WORKSPACE</span>
-                            <h3>Tools &amp; Technologies</h3>
+                            <span class="skill-panel-label">WORKBENCH</span>
+                            <h3>Tools &amp; Ecosystem</h3>
                         </div>
                     </div>
 
@@ -330,112 +322,99 @@
             </div>
         </section>
 
-        <!-- PROJECTS SECTION -->
+        <!-- PROJECTS SHOWCASE -->
         <section class="section projects-section" id="projects">
 
-            <div class="section-heading">
-                <span class="section-label">03 / MY WORK</span>
-                <h2>Featured <span class="gradient-text">Projects</span></h2>
-                <p>Some projects that showcase my development journey.</p>
+            <div class="section-heading reveal-item">
+                <span class="section-label">03 · ARCHIVE</span>
+                <h2>Featured <span class="gold-text">Projects</span></h2>
+                <p>Selected builds highlighting web interfaces, backend logic, and workflows.</p>
             </div>
 
             <div class="projects-grid" id="projectsContainer">
 
                 <article class="project-card">
-                    <div class="project-visual project-purple">
-                        <span>🛍️</span>
-                        <small>01 / E-COMMERCE</small>
-                    </div>
-
-                    <div class="project-info">
-                        <h3>NewShop</h3>
-                        <p>
-                            A modern online shopping website with product
-                            browsing, wishlist and cart functionality.
-                        </p>
-                        <div class="project-tags">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
+                    <div class="project-banner project-purple">
+                        <div class="project-banner-top">
+                            <span>PROJECT 01</span>
+                            <small>E-COMMERCE</small>
                         </div>
-                        <a href="https://github.com/dhamudevil007"
-                           target="_blank" rel="noopener noreferrer">
-                            View Project ↗
-                        </a>
+                        <div class="project-banner-icon">🛍️</div>
                     </div>
+                    <h3>NewShop</h3>
+                    <p>A modern online shopping website with product browsing, wishlist, cart and responsive design.</p>
+                    <div class="project-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <a href="https://github.com/dhamudevil007" target="_blank" rel="noopener noreferrer" class="project-link">
+                        View Project ↗
+                    </a>
                 </article>
 
                 <article class="project-card">
-                    <div class="project-visual project-blue">
-                        <span>🎥</span>
-                        <small>02 / QC APPLICATION</small>
-                    </div>
-
-                    <div class="project-info">
-                        <h3>QCVideo</h3>
-                        <p>
-                            A quality control video recording and reporting
-                            application concept.
-                        </p>
-                        <div class="project-tags">
-                            <span>C#</span>
-                            <span>.NET</span>
-                            <span>SQL</span>
+                    <div class="project-banner project-blue">
+                        <div class="project-banner-top">
+                            <span>PROJECT 02</span>
+                            <small>QC APPLICATION</small>
                         </div>
-                        <a href="https://github.com/dhamudevil007"
-                           target="_blank" rel="noopener noreferrer">
-                            View Project ↗
-                        </a>
+                        <div class="project-banner-icon">🎥</div>
                     </div>
+                    <h3>QCVideo</h3>
+                    <p>A quality control video recording and reporting application concept.</p>
+                    <div class="project-tags">
+                        <span>C#</span>
+                        <span>ASP.NET</span>
+                        <span>SQL Server</span>
+                    </div>
+                    <a href="https://github.com/dhamudevil007" target="_blank" rel="noopener noreferrer" class="project-link">
+                        View Project ↗
+                    </a>
                 </article>
 
                 <article class="project-card">
-                    <div class="project-visual project-orange">
-                        <span>🌐</span>
-                        <small>03 / PORTFOLIO</small>
-                    </div>
-
-                    <div class="project-info">
-                        <h3>My Portfolio</h3>
-                        <p>
-                            My personal developer portfolio showcasing
-                            skills, projects and experience.
-                        </p>
-                        <div class="project-tags">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
+                    <div class="project-banner project-orange">
+                        <div class="project-banner-top">
+                            <span>PROJECT 03</span>
+                            <small>PERSONAL WEBSITE</small>
                         </div>
-                        <a href="https://github.com/dhamudevil007/My-Profile"
-                           target="_blank" rel="noopener noreferrer">
-                            View Project ↗
-                        </a>
+                        <div class="project-banner-icon">🌐</div>
                     </div>
+                    <h3>My Portfolio</h3>
+                    <p>My personal portfolio showcasing my skills, projects and professional journey.</p>
+                    <div class="project-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <a href="https://github.com/dhamudevil007/My-Profile" target="_blank" rel="noopener noreferrer" class="project-link">
+                        View Project ↗
+                    </a>
                 </article>
 
             </div>
+
         </section>
 
         <!-- VIDEO SECTION -->
         <section class="section video-section" id="my-video">
 
-            <div class="section-heading">
-                <span class="section-label">04 / BEHIND THE CODE</span>
-                <h2>My Introduction <span class="gradient-text">Video</span></h2>
-                <p>Get to know me, my skills and my developer journey.</p>
+            <div class="section-heading reveal-item">
+                <span class="section-label">04 · SHOWREEL</span>
+                <h2>Introduction <span class="gold-text">Reel</span></h2>
+                <p>A brief look into my background, mindset, and engineering path.</p>
             </div>
 
-            <div class="video-wrapper">
-
+            <div class="video-wrapper reveal-item">
                 <div class="video-card">
-
                     <div class="video-top-bar">
                         <div class="video-dots">
                             <span></span>
                             <span></span>
                             <span></span>
                         </div>
-                        <span>DHAMODHARAN / INTRODUCTION</span>
+                        <span>DHAMODHARAN G · SHOWREEL</span>
                     </div>
 
                     <video id="introVideo"
@@ -443,62 +422,55 @@
                            playsinline
                            preload="metadata"
                            poster="images/profile.jpg">
-
-                        <source src="videos/portfolio-video.mp4"
-                                type="video/mp4">
-
+                        <source src="videos/portfolio-video.mp4" type="video/mp4">
                         Your browser does not support HTML video.
                     </video>
 
                     <p id="videoError" class="video-error" hidden>
-                        Video could not be loaded. Please check the
-                        video file and format.
+                        Video could not be loaded. Please check the video file and path.
                     </p>
-
                 </div>
-
             </div>
 
-            <div class="video-footer">
-                <span>💻 C# Developer</span>
-                <span>🚀 Creative Thinker</span>
-                <span>✨ Continuous Learner</span>
+            <div class="video-footer reveal-item">
+                <span>C# &amp; ASP.NET MVC</span>
+                <span>Structured Problem Solver</span>
+                <span>Continuous Learner</span>
             </div>
 
         </section>
 
-        <!-- EXPERIENCE SECTION -->
+        <!-- EXPERIENCE TIMELINE -->
         <section class="section experience-section" id="experience">
 
-            <div class="section-heading">
-                <span class="section-label">05 / MY JOURNEY</span>
-                <h2>Experience & <span class="gradient-text">Learning</span></h2>
-                <p>My professional and technical journey.</p>
+            <div class="section-heading reveal-item">
+                <span class="section-label">05 · CHRONICLE</span>
+                <h2>Experience &amp; <span class="gold-text">Journey</span></h2>
+                <p>Building practical systems and sharpening core software skills.</p>
             </div>
 
             <div class="timeline">
 
-                <div class="timeline-item">
+                <div class="timeline-item reveal-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <span>PROFESSIONAL EXPERIENCE</span>
-                        <h3>Software Development & Learning</h3>
+                        <span>SOFTWARE DEVELOPMENT</span>
+                        <h3>Web &amp; Database Application Engineering</h3>
                         <p>
-                            Working with web development technologies,
-                            C#, ASP.NET MVC and SQL Server.
-                            Add your exact company and employment dates here.
+                            Working on full-stack features, administrative tools,
+                            reporting workflows, and SQL Server queries using C# and ASP.NET.
                         </p>
                     </div>
                 </div>
 
-                <div class="timeline-item">
+                <div class="timeline-item reveal-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <span>TECHNICAL GROWTH</span>
-                        <h3>C# & ASP.NET Development</h3>
+                        <span>ARCHITECTURE &amp; CRAFT</span>
+                        <h3>C#, ASP.NET MVC &amp; Clean Interfaces</h3>
                         <p>
-                            Practising programming, MVC architecture,
-                            database operations and application development.
+                            Developing maintainable codebases, responsive layouts,
+                            and smooth client-side interactions with JavaScript and CSS.
                         </p>
                     </div>
                 </div>
@@ -510,65 +482,49 @@
         <!-- CONTACT SECTION -->
         <section class="section contact-section" id="contact">
 
-            <div class="section-heading">
-                <span class="section-label">06 / GET IN TOUCH</span>
-                <h2>Let's Build Something <span class="gradient-text">Great</span></h2>
-                <p>Have a project or opportunity? Let's connect!</p>
+            <div class="section-heading reveal-item">
+                <span class="section-label">06 · INQUIRY</span>
+                <h2>Let's Create <span class="gold-text">Together</span></h2>
+                <p>Open to engineering roles, collaborations, and meaningful projects.</p>
             </div>
 
             <div class="contact-grid">
 
-                <div class="contact-info">
-                    <h3>Let's Talk!</h3>
-
+                <div class="contact-info reveal-item">
+                    <h3>Direct Channels</h3>
                     <p>
-                        I'm interested in development opportunities,
-                        creative projects and learning new technologies.
+                        Reach out regarding software engineering opportunities,
+                        collaborations, or technical discussions.
                     </p>
 
-                    <a href="mailto:YOUR_EMAIL@gmail.com">
-                        ✉️ YOUR_EMAIL@gmail.com
+                    <a href="mailto:dhamodharandhamu479@gmail.com">
+                        dhamodharandhamu479@gmail.com ↗
                     </a>
-
-                    <a href="https://github.com/dhamudevil007"
-                       target="_blank" rel="noopener noreferrer">
-                        🐙 GitHub Profile
+                    <a href="https://github.com/dhamudevil007" target="_blank" rel="noopener noreferrer">
+                        GitHub · @dhamudevil007 ↗
                     </a>
-
-                    <a href="https://www.linkedin.com/"
-                       target="_blank" rel="noopener noreferrer">
-                        💼 LinkedIn
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+                        LinkedIn ↗
                     </a>
                 </div>
 
-                <form id="contactForm" class="contact-form">
-
+                <form id="contactForm" class="contact-form reveal-item">
                     <label for="contactName">Your Name</label>
-                    <input type="text"
-                           id="contactName"
-                           placeholder="Enter your name"
-                           required>
+                    <input type="text" id="contactName" placeholder="Enter your name" required>
 
                     <label for="contactEmail">Your Email</label>
-                    <input type="email"
-                           id="contactEmail"
-                           placeholder="Enter your email"
-                           required>
+                    <input type="email" id="contactEmail" placeholder="Enter your email" required>
 
                     <label for="contactMessage">Message</label>
-                    <textarea id="contactMessage"
-                              rows="5"
-                              placeholder="Write your message..."
-                              required></textarea>
+                    <textarea id="contactMessage" rows="5" placeholder="Write your message..." required></textarea>
 
                     <button type="submit" class="btn btn-primary">
-                        Send Message ↗
+                        Send Inquiry ↗
                     </button>
 
                     <p class="form-note">
-                        This form opens your email application.
+                        Opens your default email client with your message pre-filled.
                     </p>
-
                 </form>
 
             </div>
@@ -579,20 +535,13 @@
 
     <!-- FOOTER -->
     <footer class="footer">
-
-        <a href="#home" class="logo">D<span>.</span></a>
-
-        <p>Designed & Built with ❤️ by Dhamodharan</p>
-
+        <a href="#home" class="logo">DHAMODHARAN<span>.</span></a>
+        <p>Crafted with precision by Dhamodharan G</p>
         <p class="copyright">
-            © <span id="currentYear"></span> Dhamodharan. All Rights Reserved.
+            © <span id="currentYear"></span> Dhamodharan G. All rights reserved.
         </p>
-
-        <a href="#home" class="back-top">Back to Top ↑</a>
-
+        <a href="#home" class="back-top">Return to Top ↑</a>
     </footer>
-
-    <script src="js/app.js"></script>
 
 </body>
 </html>
