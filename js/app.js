@@ -1089,14 +1089,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const rootStyle = document.documentElement.style;
     let scrollLightRaf = null;
 
-    function updateScrollLight() {
+function updateScrollLight() {
         const scrollTop = window.scrollY || window.pageYOffset || 0;
         const docHeight = Math.max(
             1,
             document.documentElement.scrollHeight - window.innerHeight
         );
         const progress = Math.min(1, Math.max(0, scrollTop / docHeight));
+        const wave = Math.sin(progress * Math.PI);
         rootStyle.setProperty("--scroll-progress", progress.toFixed(4));
+        rootStyle.setProperty("--scroll-wave", wave.toFixed(4));
         scrollLightRaf = null;
     }
 
