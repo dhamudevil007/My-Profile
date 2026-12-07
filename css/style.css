@@ -1670,3 +1670,147 @@ button, input, textarea {
         gap: 6px;
     }
 }
+
+/* ==========================================
+   DHAMU.DEV - SIMPLE FEATURED PROJECTS
+========================================== */
+
+#projects {
+    padding: 80px 7%;
+    background:
+        radial-gradient(circle at top right,
+        rgba(130,70,220,.16), transparent 45%),
+        #090711;
+}
+
+#projectsContainer {
+    max-width: 1150px;
+    margin: 35px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* SIMPLE PROJECT CARD */
+
+.project-card {
+    position: relative;
+    padding: 28px;
+    min-width: 0;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #251b38, #110d1c);
+    border: 1px solid rgba(180,130,255,.2);
+    box-shadow: 0 12px 35px rgba(0,0,0,.25);
+
+    transform-style: preserve-3d;
+    transition:
+        transform .25s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+    will-change: transform;
+}
+
+.project-card:hover {
+    border-color: #a879ed;
+    box-shadow: 0 20px 45px rgba(126,65,210,.22);
+}
+
+.project-number {
+    display: inline-block;
+    color: #bd9aff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.project-icon {
+    width: 58px;
+    height: 58px;
+    margin: 22px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: rgba(160,100,255,.15);
+    border: 1px solid rgba(180,130,255,.3);
+    font-size: 28px;
+    transform: translateZ(20px);
+}
+
+.project-card h3 {
+    color: #fff;
+    font-size: 21px;
+    margin-bottom: 12px;
+    transform: translateZ(15px);
+}
+
+.project-card p {
+    color: #b8afc5;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 70px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.project-tags span {
+    color: #d8c1ff;
+    background: rgba(155,90,255,.13);
+    border: 1px solid rgba(180,130,255,.2);
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+.project-link {
+    display: inline-block;
+    color: #c5ff65;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 8px;
+    transition: .3s;
+}
+
+.project-link:hover {
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    #projectsContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 600px) {
+    #projects {
+        padding: 60px 5%;
+    }
+
+    #projectsContainer {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        padding: 23px;
+    }
+
+    .project-card p {
+        min-height: auto;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .project-card {
+        transition: none;
+    }
+}
+
