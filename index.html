@@ -21,10 +21,10 @@
     <!-- GLASS NAVIGATION -->
     <header class="navbar" id="navbar">
         <a href="#home" class="logo">
-            <span class="logo-mark">◈</span> DHAMODHARAN<span>.</span>
+            <span class="logo-mark" aria-hidden="true">◈</span> DHAMODHARAN<span>.</span>
         </a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">
             ☰
         </button>
 
@@ -43,20 +43,20 @@
         <!-- INTERACTIVE 3D HERO -->
         <section class="hero section" id="home">
 
-            <div class="hero-nebula nebula-right"></div>
-            <div class="hero-nebula nebula-left"></div>
+            <div class="hero-nebula nebula-right" aria-hidden="true"></div>
+            <div class="hero-nebula nebula-left" aria-hidden="true"></div>
 
             <div class="hero-content reveal-item">
 
                 <div class="availability">
-                    <span class="status-dot"></span>
+                    <span class="status-dot" aria-hidden="true"></span>
                     <span>CHENNAI, INDIA · AVAILABLE FOR PROJECTS</span>
                 </div>
 
                 <p class="hero-intro">C# &amp; .NET SOFTWARE DEVELOPER</p>
 
                 <h1>
-                  Dhamodharan <span class="hero-accent">G.</span>
+                    Dhamodharan <span class="hero-accent">G.</span>
                 </h1>
 
                 <h2>
@@ -90,9 +90,9 @@
             </div>
 
             <div class="hero-image-area reveal-item" id="hero3DStage">
-                <div class="hero-orb-glow"></div>
-                <div class="hero-halo outer-halo"></div>
-                <div class="hero-halo inner-halo"></div>
+                <div class="hero-orb-glow" aria-hidden="true"></div>
+                <div class="hero-halo outer-halo" aria-hidden="true"></div>
+                <div class="hero-halo inner-halo" aria-hidden="true"></div>
 
                 <div class="hero-3d-frame" id="hero3DCard">
                     <div class="profile-card">
@@ -106,13 +106,13 @@
                         </div>
 
                         <div class="profile-card-label">
-                            <span>✦</span>
+                            <span aria-hidden="true">✦</span>
                             Dhamodharan G · Developer
                         </div>
                     </div>
 
                     <div class="floating-card floating-top" data-depth="24">
-                        <span class="badge-tag">⚡</span>
+                        <span class="badge-tag" aria-hidden="true">⚡</span>
                         <div>
                             <strong>C# &amp; ASP.NET MVC</strong>
                             <small>Backend &amp; Web Systems</small>
@@ -120,7 +120,7 @@
                     </div>
 
                     <div class="floating-card floating-bottom" data-depth="-20">
-                        <span class="badge-tag">◈</span>
+                        <span class="badge-tag" aria-hidden="true">◈</span>
                         <div>
                             <strong>SQL Server &amp; UI</strong>
                             <small>Scalable Architecture</small>
@@ -129,7 +129,7 @@
                 </div>
             </div>
 
-            <div class="hero-scroll">SCROLL TO EXPLORE ↓</div>
+            <div class="hero-scroll" aria-hidden="true">SCROLL TO EXPLORE ↓</div>
 
         </section>
 
@@ -338,15 +338,22 @@
                 <p>Builds showcasing web architecture, backend workflows, and interactive UI.</p>
             </div>
 
+            <div class="project-filters" id="projectFilters" role="group" aria-label="Filter projects by technology">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="csharp">C# / .NET</button>
+                <button type="button" class="filter-btn" data-filter="sql">SQL Server</button>
+                <button type="button" class="filter-btn" data-filter="frontend">Frontend</button>
+            </div>
+
             <div class="projects-grid" id="projectsContainer">
 
-                <article class="project-card">
+                <article class="project-card" data-category="E-COMMERCE" data-filter-tags="HTML CSS JavaScript">
                     <div class="project-banner project-purple">
                         <div class="project-banner-top">
                             <span>PROJECT 01</span>
                             <small>E-COMMERCE</small>
                         </div>
-                        <div class="project-banner-icon">🛍️</div>
+                        <div class="project-banner-icon" aria-hidden="true">🛍️</div>
                     </div>
                     <h3>NewShop</h3>
                     <p>A modern online shopping website with product browsing, wishlist, cart and responsive design.</p>
@@ -360,13 +367,13 @@
                     </a>
                 </article>
 
-                <article class="project-card">
+                <article class="project-card" data-category="QC APPLICATION" data-filter-tags="C# ASP.NET SQL Server">
                     <div class="project-banner project-blue">
                         <div class="project-banner-top">
                             <span>PROJECT 02</span>
                             <small>QC APPLICATION</small>
                         </div>
-                        <div class="project-banner-icon">🎥</div>
+                        <div class="project-banner-icon" aria-hidden="true">🎥</div>
                     </div>
                     <h3>QCVideo</h3>
                     <p>A quality control video recording and reporting application concept.</p>
@@ -380,13 +387,13 @@
                     </a>
                 </article>
 
-                <article class="project-card">
+                <article class="project-card" data-category="PERSONAL WEBSITE" data-filter-tags="HTML CSS JavaScript">
                     <div class="project-banner project-orange">
                         <div class="project-banner-top">
                             <span>PROJECT 03</span>
                             <small>PERSONAL WEBSITE</small>
                         </div>
-                        <div class="project-banner-icon">🌐</div>
+                        <div class="project-banner-icon" aria-hidden="true">🌐</div>
                     </div>
                     <h3>My Portfolio</h3>
                     <p>My personal portfolio showcasing my skills, projects and professional journey.</p>
@@ -416,7 +423,7 @@
             <div class="video-wrapper reveal-item">
                 <div class="video-card">
                     <div class="video-top-bar">
-                        <div class="video-dots">
+                        <div class="video-dots" aria-hidden="true">
                             <span></span>
                             <span></span>
                             <span></span>
@@ -459,7 +466,7 @@
             <div class="timeline">
 
                 <div class="timeline-item reveal-item">
-                    <div class="timeline-dot"></div>
+                    <div class="timeline-dot" aria-hidden="true"></div>
                     <div class="timeline-content">
                         <span>SOFTWARE DEVELOPMENT</span>
                         <h3>Web &amp; Database Application Engineering</h3>
@@ -471,7 +478,7 @@
                 </div>
 
                 <div class="timeline-item reveal-item">
-                    <div class="timeline-dot"></div>
+                    <div class="timeline-dot" aria-hidden="true"></div>
                     <div class="timeline-content">
                         <span>ARCHITECTURE &amp; UI</span>
                         <h3>C#, ASP.NET MVC &amp; Interactive Frontends</h3>
@@ -507,6 +514,9 @@
                     <a href="mailto:dhamodharandhamu479@gmail.com">
                         ✉️ dhamodharandhamu479@gmail.com ↗
                     </a>
+                    <button type="button" id="copyEmailBtn" class="copy-email-btn">
+                        Copy Email Address
+                    </button>
                     <a href="https://github.com/dhamudevil007" target="_blank" rel="noopener noreferrer">
                         🐙 GitHub · @dhamudevil007 ↗
                     </a>
@@ -542,13 +552,27 @@
 
     <!-- FOOTER -->
     <footer class="footer">
-        <a href="#home" class="logo"><span class="logo-mark">◈</span> DHAMODHARAN<span>.</span></a>
+        <a href="#home" class="logo"><span class="logo-mark" aria-hidden="true">◈</span> DHAMODHARAN<span>.</span></a>
         <p>Designed &amp; Engineered by Dhamodharan G</p>
         <p class="copyright">
             © <span id="currentYear"></span> Dhamodharan G. All rights reserved.
         </p>
         <a href="#home" class="back-top">Back to Top ↑</a>
     </footer>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div class="project-modal-backdrop" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="project-modal-card">
+            <button type="button" class="modal-close" id="modalClose" aria-label="Close project details">×</button>
+            <span class="modal-category" id="modalCategory">PROJECT</span>
+            <h3 id="modalTitle">Project Title</h3>
+            <p id="modalDescription"></p>
+            <div class="project-tags" id="modalTags"></div>
+            <div class="modal-actions">
+                <a id="modalLink" href="#contact" class="btn btn-primary">View Repository ↗</a>
+            </div>
+        </div>
+    </div>
 
 </body>
 </html>
