@@ -1736,3 +1736,88 @@ a.link-session-open {
 .project-card[hidden] {
     display: none;
 }
+/* AMBIENT CURSOR SPOTLIGHT & TOAST */
+.cursor-ambient-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 440px;
+    height: 440px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0);
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, rgba(109, 40, 217, 0.04) 45%, transparent 72%);
+    transition: opacity 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    body.has-cursor-glow .cursor-ambient-glow {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .cursor-ambient-glow {
+        display: none;
+    }
+}
+
+.portfolio-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 3200;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: rgba(22, 16, 42, 0.94);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--violet-glow);
+    color: var(--text-white);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 20px rgba(168, 85, 247, 0.25);
+    animation: toastSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio-toast[hidden] {
+    display: none;
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ACTIVE NAV LINK & CARD POLISH */
+.navbar nav a.is-active:not(.nav-contact) {
+    color: var(--text-white);
+    text-shadow: 0 0 14px rgba(192, 132, 252, 0.55);
+}
+
+.project-card::before,
+.skill-panel::before,
+.timeline-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), transparent 35%, rgba(192, 132, 252, 0.08));
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.project-card:hover::before,
+.skill-panel:hover::before,
+.timeline-content:hover::before {
+    opacity: 1;
+}
