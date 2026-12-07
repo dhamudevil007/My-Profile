@@ -574,5 +574,34 @@
         </div>
     </div>
 
+    <!-- LINK OPEN TO CLOSE SESSION BAR & OVERLAY -->
+    <div class="link-transition-bar" id="linkTransitionBar" aria-hidden="true"></div>
+
+    <div class="link-session-backdrop" id="linkSessionBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="linkSessionTitle">
+        <div class="link-session-window">
+            <div class="link-session-header">
+                <div class="link-session-status">
+                    <span class="session-pulse-dot" aria-hidden="true"></span>
+                    <strong id="linkSessionTitle">Opening Link...</strong>
+                </div>
+                <div class="link-session-controls">
+                    <a id="linkSessionExternal" href="#" target="_blank" rel="noopener noreferrer" class="session-ext-btn">
+                        Open in New Tab ↗
+                    </a>
+                    <button type="button" id="closeLinkSessionBtn" class="session-close-btn" aria-label="Close link session">
+                        Close ✕
+                    </button>
+                </div>
+            </div>
+            <div class="link-session-meta">
+                <span id="linkSessionUrl"></span>
+            </div>
+            <iframe id="linkSessionFrame" title="External Link Preview" loading="lazy"></iframe>
+            <div class="link-session-fallback" id="linkSessionFallback">
+                <p>Some websites block embedded frames (`X-Frame-Options`). You can still keep this session active or open directly in a new tab.</p>
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>
