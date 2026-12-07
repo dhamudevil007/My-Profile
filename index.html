@@ -191,52 +191,140 @@
             </div>
         </section>
 
-        <!-- SKILLS SECTION -->
-        <section class="section skills-section" id="skills">
+        <!-- SKILLS ANALYTICS DASHBOARD -->
+        <section class="section skills-section skills-dashboard" id="skills">
 
             <div class="section-heading">
                 <span class="section-label">02 / MY EXPERTISE</span>
-                <h2>Technical <span class="gradient-text">Skills</span></h2>
-                <p>Technologies and tools I work with.</p>
+                <h2>Skills <span class="gradient-text">& Analytics</span></h2>
+                <p>My technical knowledge, development progress and learning journey.</p>
             </div>
 
-            <div class="skills-grid" id="skillsContainer">
+            <div class="skills-dashboard-grid">
 
-                <div class="skill-card">
-                    <span>💻</span>
-                    <h3>C#</h3>
-                    <p>Programming</p>
-                </div>
+                <!-- OVERALL SKILL LEVEL -->
+                <article class="skill-panel overall-panel">
+                    <div class="skill-panel-heading">
+                        <div>
+                            <span class="skill-panel-label">OVERALL SKILL LEVEL</span>
+                            <h3>Development Progress</h3>
+                        </div>
+                        <span class="skill-live-dot" aria-label="Active"></span>
+                    </div>
 
-                <div class="skill-card">
-                    <span>⚙️</span>
-                    <h3>ASP.NET MVC</h3>
-                    <p>Backend Development</p>
-                </div>
+                    <div class="skill-gauge" data-progress="78"
+                         role="img" aria-label="Overall skill level 78 percent">
+                        <svg viewBox="0 0 200 130" aria-hidden="true">
+                            <path class="gauge-track"
+                                  d="M 25 110 A 75 75 0 0 1 175 110"></path>
+                            <path class="gauge-value"
+                                  d="M 25 110 A 75 75 0 0 1 175 110"></path>
+                        </svg>
+                        <div class="gauge-center">
+                            <strong><span class="gauge-number">0</span>%</strong>
+                            <small>OVERALL LEVEL</small>
+                        </div>
+                    </div>
 
-                <div class="skill-card">
-                    <span>🗄️</span>
-                    <h3>SQL Server</h3>
-                    <p>Database</p>
-                </div>
+                    <div class="gauge-caption">
+                        <span>Learning progress</span>
+                        <strong>78%</strong>
+                    </div>
+                </article>
 
-                <div class="skill-card">
-                    <span>🌐</span>
-                    <h3>HTML & CSS</h3>
-                    <p>Frontend</p>
-                </div>
+                <!-- TECHNICAL SKILL LEVELS -->
+                <article class="skill-panel technical-panel">
+                    <div class="skill-panel-heading">
+                        <div>
+                            <span class="skill-panel-label">TECHNICAL EXPERTISE</span>
+                            <h3>My Skill Levels</h3>
+                        </div>
+                        <span class="skill-panel-symbol" aria-hidden="true">✦</span>
+                    </div>
 
-                <div class="skill-card">
-                    <span>⚡</span>
-                    <h3>JavaScript</h3>
-                    <p>Web Development</p>
-                </div>
+                    <div class="skill-level-list">
+                        <div class="skill-level-item" data-level="85">
+                            <div class="skill-level-info"><span>C#</span><strong>85%</strong></div>
+                            <div class="skill-level-track"><span class="skill-level-fill"></span></div>
+                        </div>
 
-                <div class="skill-card">
-                    <span>🔧</span>
-                    <h3>Git & GitHub</h3>
-                    <p>Version Control</p>
-                </div>
+                        <div class="skill-level-item" data-level="80">
+                            <div class="skill-level-info"><span>ASP.NET MVC</span><strong>80%</strong></div>
+                            <div class="skill-level-track"><span class="skill-level-fill"></span></div>
+                        </div>
+
+                        <div class="skill-level-item" data-level="78">
+                            <div class="skill-level-info"><span>SQL Server</span><strong>78%</strong></div>
+                            <div class="skill-level-track"><span class="skill-level-fill"></span></div>
+                        </div>
+
+                        <div class="skill-level-item" data-level="82">
+                            <div class="skill-level-info"><span>HTML &amp; CSS</span><strong>82%</strong></div>
+                            <div class="skill-level-track"><span class="skill-level-fill"></span></div>
+                        </div>
+
+                        <div class="skill-level-item" data-level="70">
+                            <div class="skill-level-info"><span>JavaScript</span><strong>70%</strong></div>
+                            <div class="skill-level-track"><span class="skill-level-fill"></span></div>
+                        </div>
+
+                        <div class="skill-level-item" data-level="75">
+                            <div class="skill-level-info"><span>Git &amp; GitHub</span><strong>75%</strong></div>
+                            <div class="skill-level-track"><span class="skill-level-fill"></span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- WEEKLY LEARNING ACTIVITY -->
+                <article class="skill-panel activity-panel">
+                    <div class="skill-panel-heading">
+                        <div>
+                            <span class="skill-panel-label">DEVELOPMENT ACTIVITY</span>
+                            <h3>Weekly Learning Activity</h3>
+                        </div>
+                        <span class="activity-period">SAMPLE WEEK</span>
+                    </div>
+
+                    <div class="activity-summary">
+                        <strong>24.5</strong>
+                        <span>sample learning hours</span>
+                    </div>
+
+                    <div class="activity-bars" role="img"
+                         aria-label="Illustrative weekly learning activity chart">
+                        <div class="activity-day"><span class="activity-bar" style="--bar-height:45%"></span><small>MON</small></div>
+                        <div class="activity-day"><span class="activity-bar" style="--bar-height:70%"></span><small>TUE</small></div>
+                        <div class="activity-day"><span class="activity-bar" style="--bar-height:55%"></span><small>WED</small></div>
+                        <div class="activity-day"><span class="activity-bar" style="--bar-height:85%"></span><small>THU</small></div>
+                        <div class="activity-day"><span class="activity-bar" style="--bar-height:65%"></span><small>FRI</small></div>
+                        <div class="activity-day"><span class="activity-bar" style="--bar-height:95%"></span><small>SAT</small></div>
+                        <div class="activity-day"><span class="activity-bar" style="--bar-height:40%"></span><small>SUN</small></div>
+                    </div>
+                    <p class="activity-disclaimer">Illustrative values — replace with your actual weekly learning hours.</p>
+                </article>
+
+                <!-- TOOLS AND TECHNOLOGIES -->
+                <article class="skill-panel tools-panel">
+                    <div class="skill-panel-heading">
+                        <div>
+                            <span class="skill-panel-label">MY WORKSPACE</span>
+                            <h3>Tools &amp; Technologies</h3>
+                        </div>
+                    </div>
+
+                    <div class="technology-tags">
+                        <span>C#</span>
+                        <span>.NET</span>
+                        <span>ASP.NET MVC</span>
+                        <span>SQL Server</span>
+                        <span>ADO.NET</span>
+                        <span>JavaScript</span>
+                        <span>jQuery</span>
+                        <span>GitHub</span>
+                        <span>Visual Studio</span>
+                        <span>Postman</span>
+                    </div>
+                </article>
 
             </div>
         </section>
