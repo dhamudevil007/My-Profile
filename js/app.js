@@ -347,3 +347,91 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+/* ===== SKILLS DASHBOARD ANIMATION ===== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const dashboard = document.querySelector(".skills-dashboard");
+
+    if (!dashboard) return;
+
+    let started = false;
+
+    function startSkillAnimation() {
+
+        if (started) return;
+        started = true;
+
+        dashboard.classList.add("is-visible");
+
+        // Animate skill progress bars
+        dashboard.querySelectorAll(".skill-level-item")
+            .forEach(item => {
+
+                const level = Math.min(
+                    100,
+                    Math.max(0, Number(item.dataset.level) || 0)
+                );
+
+                const fill = item.querySelector(".skill-level-fill");
+
+                if (fill) {
+                    fill.style.width = level + "%";
+                }
+            });
+
+        // Animate circular progress
+        const gauge = dashboard.querySelector(".skill-gauge");
+        const number = dashboard.querySelector(".gauge-number");
+        const progress = dashboard.querySelector(".gauge-value");
+
+        if (!gauge || !number || !progress) return;
+
+        const value = Math.min(
+            100,
+            Math.max(0, Number(gauge.dataset.progress) || 0)
+        );
+
+        const circumference = 236;
+
+        progress.style.strokeDashoffset =
+            circumference - (circumference * value / 100);
+
+        const duration = 1800;
+        const start = performance.now();
+
+        function updateCounter(now) {
+
+            const elapsed = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - elapsed, 3);
+
+            number.textContent = Math.round(value * eased);
+
+            if (elapsed < 1) {
+                requestAnimationFrame(updateCounter);
+            }
+        }
+
+        requestAnimationFrame(updateCounter);
+    }
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(entries => {
+
+            if (entries.some(entry => entry.isIntersecting)) {
+                startSkillAnimation();
+                observer.disconnect();
+            }
+
+        }, { threshold: 0.2 });
+
+        observer.observe(dashboard);
+
+    } else {
+        startSkillAnimation();
+    }
+
+});
+
+
