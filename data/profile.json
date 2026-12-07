@@ -53,23 +53,23 @@
             "category": "Data Access"
         }
     ],
-
-    "projects": [
-     {
-    "name": "NewShop",
-    "category": "E-COMMERCE",
-    "icon": "🛍️",
-    "theme": "project-purple",
-    "image": "images/newshop.png",
-    "description": "A modern online shopping website with product browsing, wishlist, cart and responsive design.",
-    "technologies": ["HTML", "CSS", "JavaScript"],
-    "link": "https://github.com/dhamudevil007"
-},
+"projects": [
+        {
+            "name": "NewShop",
+            "category": "E-COMMERCE",
+            "icon": "🛍️",
+            "theme": "project-purple",
+            "image": "images/newshop-banner.png",
+            "description": "A modern online shopping website with product browsing, wishlist, cart and responsive design.",
+            "technologies": ["HTML", "CSS", "JavaScript"],
+            "link": "https://github.com/dhamudevil007"
+        },
         {
             "name": "QCVideo",
             "category": "QC APPLICATION",
             "icon": "🎥",
             "theme": "project-blue",
+            "image": "images/qcvideo-banner.png",
             "description": "A quality control video recording and reporting application concept.",
             "technologies": ["C#", "ASP.NET", "SQL Server"],
             "link": "https://github.com/dhamudevil007"
@@ -79,9 +79,9 @@
             "category": "PERSONAL WEBSITE",
             "icon": "🌐",
             "theme": "project-orange",
+            "image": "images/portfolio-banner.png",
             "description": "My personal portfolio showcasing my skills, projects and professional journey.",
             "technologies": ["HTML", "CSS", "JavaScript"],
             "link": "https://github.com/dhamudevil007/My-Profile"
         }
     ]
-}
