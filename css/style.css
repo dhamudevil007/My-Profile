@@ -1150,20 +1150,20 @@ button, input, textarea {
     stroke: #493c56;
 }
 
-.gauge-value {
-    stroke: #c5ff65;
-    stroke-dasharray: 236;
-    stroke-dashoffset: 236;
-    transition: stroke-dashoffset 1.8s ease;
-}
-
 .gauge-center {
     position: absolute;
     left: 50%;
-    top: 72%;
+    top: 62%;
     transform: translate(-50%, -50%);
     text-align: center;
     white-space: nowrap;
+}
+
+.gauge-center strong {
+    display: block;
+    font-size: 32px;
+    line-height: 1.1;
+    color: #ffffff;
 }
 
 .gauge-center strong {
