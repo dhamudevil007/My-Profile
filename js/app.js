@@ -12,6 +12,109 @@ document.addEventListener("DOMContentLoaded", function () {
         }, { passive: true });
     }
 
+   // PROJECT FILTERING & DETAIL MODAL
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projectModal = document.getElementById("projectModal");
+const modalClose = document.getElementById("modalClose");
+const modalCategory = document.getElementById("modalCategory");
+const modalTitle = document.getElementById("modalTitle");
+const modalDescription = document.getElementById("modalDescription");
+const modalTags = document.getElementById("modalTags");
+const modalLink = document.getElementById("modalLink");
+
+function applyProjectFilter(filterValue) {
+    const cards = document.querySelectorAll("#projectsContainer .project-card");
+    cards.forEach(function (card) {
+        if (filterValue === "all") {
+            card.hidden = false;
+            return;
+        }
+        const tagsText = (card.dataset.filterTags || "").toLowerCase();
+        const matches =
+            (filterValue === "csharp" && (tagsText.includes("c#") || tagsText.includes(".net") || tagsText.includes("asp.net"))) ||
+            (filterValue === "sql" && tagsText.includes("sql")) ||
+            (filterValue === "frontend" && (tagsText.includes("html") || tagsText.includes("css") || tagsText.includes("javascript") || tagsText.includes("jquery")));
+
+        card.hidden = !matches;
+    });
+}
+
+filterButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+        filterButtons.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        applyProjectFilter(btn.dataset.filter || "all");
+    });
+});
+
+function openProjectModal(card) {
+    if (!projectModal || !card) return;
+    if (modalCategory) modalCategory.textContent = card.dataset.category || "PROJECT";
+    if (modalTitle) modalTitle.textContent = card.querySelector("h3")?.textContent || "Project";
+    if (modalDescription) modalDescription.textContent = card.querySelector("p")?.textContent || "";
+
+    if (modalTags) {
+        modalTags.innerHTML = "";
+        card.querySelectorAll(".project-tags span").forEach(function (tag) {
+            const pill = document.createElement("span");
+            pill.textContent = tag.textContent;
+            modalTags.appendChild(pill);
+        });
+    }
+
+    const sourceLink = card.querySelector("a.project-link");
+    if (modalLink && sourceLink) {
+        modalLink.href = sourceLink.href;
+        if (sourceLink.target === "_blank") {
+            modalLink.target = "_blank";
+            modalLink.rel = "noopener noreferrer";
+        } else {
+            modalLink.removeAttribute("target");
+            modalLink.removeAttribute("rel");
+        }
+    }
+
+    projectModal.hidden = false;
+}
+
+function closeProjectModal() {
+    if (projectModal) projectModal.hidden = true;
+}
+
+document.getElementById("projectsContainer")?.addEventListener("click", function (event) {
+    if (event.target.closest("a.project-link")) return;
+    const card = event.target.closest(".project-card");
+    if (card) openProjectModal(card);
+});
+
+modalClose?.addEventListener("click", closeProjectModal);
+projectModal?.addEventListener("click", function (event) {
+    if (event.target === projectModal) closeProjectModal();
+});
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && projectModal && !projectModal.hidden) {
+        closeProjectModal();
+    }
+});
+
+// ONE-CLICK COPY EMAIL
+const copyEmailBtn = document.getElementById("copyEmailBtn");
+if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", function () {
+        const emailText = "dhamodharandhamu479@gmail.com";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(emailText).then(function () {
+                copyEmailBtn.textContent = "Copied!";
+                copyEmailBtn.classList.add("copied");
+                setTimeout(function () {
+                    copyEmailBtn.textContent = "Copy Email Address";
+                    copyEmailBtn.classList.remove("copied");
+                }, 1800);
+            });
+        }
+    });
+}
+
     // 2. MOBILE NAVIGATION
     const menuToggle = document.getElementById("menuToggle");
     const navMenu = document.getElementById("navMenu");
