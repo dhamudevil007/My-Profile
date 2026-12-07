@@ -1019,3 +1019,69 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+// 15. AMBIENT CURSOR SPOTLIGHT, ACTIVE NAV & TOAST HELPER
+    const cursorGlow = document.getElementById("cursorAmbientGlow");
+    const portfolioToast = document.getElementById("portfolioToast");
+    let toastTimer = null;
+
+    function showPortfolioToast(message) {
+        if (!portfolioToast) return;
+        portfolioToast.textContent = message;
+        portfolioToast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+            portfolioToast.hidden = true;
+        }, 2200);
+    }
+
+    if (cursorGlow && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        let glowRaf = null;
+        let latestX = 0;
+        let latestY = 0;
+
+        document.addEventListener("mousemove", function (event) {
+            latestX = event.clientX;
+            latestY = event.clientY;
+            document.body.classList.add("has-cursor-glow");
+
+            if (!glowRaf) {
+                glowRaf = requestAnimationFrame(function () {
+                    cursorGlow.style.transform =
+                        "translate3d(" + latestX + "px, " + latestY + "px, 0) translate(-50%, -50%)";
+                    glowRaf = null;
+                });
+            }
+        }, { passive: true });
+
+        document.addEventListener("mouseleave", function () {
+            document.body.classList.remove("has-cursor-glow");
+        });
+    }
+
+    // Active section highlight in navbar
+    const navAnchors = Array.from(document.querySelectorAll('#navbar nav a[href^="#"]:not(.nav-contact)'));
+    const trackedSections = navAnchors
+        .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+        .filter(Boolean);
+
+    if (trackedSections.length && "IntersectionObserver" in window) {
+        const sectionObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                const id = "#" + entry.target.id;
+                navAnchors.forEach(function (link) {
+                    link.classList.toggle("is-active", link.getAttribute("href") === id);
+                });
+            });
+        }, { rootMargin: "-35% 0px -50% 0px", threshold: 0 });
+
+        trackedSections.forEach(function (sec) { sectionObserver.observe(sec); });
+    }
+
+    // Upgrade copy-email feedback with toast if present
+    const copyBtn = document.getElementById("copyEmailBtn");
+    if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+            showPortfolioToast("Email copied to clipboard");
+        });
+    }
