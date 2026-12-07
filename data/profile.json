@@ -1,4 +1,3 @@
-
 {
     "name": "Dhamodharan G",
     "title": "C# ASP.NET Developer",
@@ -53,13 +52,14 @@
             "category": "Data Access"
         }
     ],
-"projects": [
+
+    "projects": [
         {
             "name": "NewShop",
             "category": "E-COMMERCE",
             "icon": "🛍️",
             "theme": "project-purple",
-            "image": "images/newshop-banner.png",
+            "image": "images/newshop-banner.png.png",
             "description": "A modern online shopping website with product browsing, wishlist, cart and responsive design.",
             "technologies": ["HTML", "CSS", "JavaScript"],
             "link": "https://github.com/dhamudevil007"
@@ -85,8 +85,4 @@
             "link": "https://github.com/dhamudevil007/My-Profile"
         }
     ]
-```[cite: 2, 10]
-
-*(Optional: If you prefer clean single extensions, you can rename those two files in GitHub to `portfolio-banner.png` and `qcvideo-banner.png` and use `"images/portfolio-banner.png"` and `"images/qcvideo-banner.png"` instead.)*[cite: 10]
-
-Commit `data/profile.json`, wait ~1 minute for GitHub Pages to rebuild, and hard-refresh (`Ctrl + Shift + R`) your live page.
+}
