@@ -1903,3 +1903,43 @@ main,
     z-index: 1;
     pointer-events: none;
 }
+/* CINEMATIC KINETIC REVEAL & PULSE */
+.reel-motion-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.reel-motion-card::after {
+    content: "";
+    position: absolute;
+    inset: -120%;
+    background: linear-gradient(
+        115deg,
+        transparent 42%,
+        rgba(192, 132, 252, 0.14) 50%,
+        transparent 58%
+    );
+    transform: translateX(-35%);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.reel-motion-card:hover::after {
+    transform: translateX(35%);
+}
+
+.reel-motion-float {
+    animation: reelFloatY 4.5s ease-in-out infinite;
+}
+
+@keyframes reelFloatY {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
