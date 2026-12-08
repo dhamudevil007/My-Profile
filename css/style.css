@@ -2328,3 +2328,163 @@ main > .section {
     }
 }
 
+
+/* =========================================
+   DHAMU.DEV - STAGGERED PARTICLE BLOB
+========================================= */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* Main particle area */
+.particle-blob {
+    position: absolute;
+    top: 50%;
+    right: 5%;
+    width: min(43vw, 440px);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    z-index: 0;
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+    mix-blend-mode: screen;
+}
+
+/* Glowing central core */
+.particle-core {
+    position: absolute;
+    width: 38%;
+    height: 38%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(168, 85, 247, .32),
+        rgba(59, 130, 246, .12) 45%,
+        transparent 75%
+    );
+    filter: blur(18px);
+    animation: blobPulse 4s ease-in-out infinite;
+}
+
+/* Orbit rings */
+.particle-ring {
+    position: absolute;
+    width: 75%;
+    height: 75%;
+    border: 1px solid rgba(168, 85, 247, .2);
+    border-radius: 50%;
+    box-shadow:
+        0 0 18px rgba(147, 51, 234, .12),
+        inset 0 0 18px rgba(56, 189, 248, .08);
+}
+
+.particle-ring-one {
+    transform: rotateX(65deg) rotateZ(20deg);
+    animation: ringRotate 15s linear infinite;
+}
+
+.particle-ring-two {
+    width: 90%;
+    height: 90%;
+    border-color: rgba(56, 189, 248, .15);
+    transform: rotateY(65deg);
+    animation: ringRotateReverse 20s linear infinite;
+}
+
+/* Particle field */
+.particle-field {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+}
+
+/* Individual particles */
+.blob-particle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--particle-size, 4px);
+    height: var(--particle-size, 4px);
+    border-radius: 50%;
+    opacity: 0;
+    background: var(--particle-color, #a855f7);
+    box-shadow:
+        0 0 8px var(--particle-color, #a855f7),
+        0 0 18px var(--particle-color, #a855f7);
+    will-change: transform, opacity;
+}
+
+.blob-particle.blue {
+    background: #38bdf8;
+    box-shadow: 0 0 8px #38bdf8, 0 0 18px #38bdf8;
+}
+
+.blob-particle.purple {
+    background: #c084fc;
+    box-shadow: 0 0 8px #c084fc, 0 0 18px #a855f7;
+}
+
+/* Keep hero content in front */
+.hero > *:not(.particle-blob) {
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes blobPulse {
+    0%, 100% {
+        transform: scale(.85);
+        opacity: .65;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+@keyframes ringRotate {
+    from {
+        rotate: 0deg;
+    }
+    to {
+        rotate: 360deg;
+    }
+}
+
+@keyframes ringRotateReverse {
+    from {
+        rotate: 360deg;
+    }
+    to {
+        rotate: 0deg;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .particle-blob {
+        width: min(85vw, 350px);
+        top: auto;
+        bottom: -35px;
+        right: 50%;
+        transform: translateX(50%);
+        opacity: .7;
+    }
+
+    .hero {
+        overflow: hidden;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .particle-core,
+    .particle-ring {
+        animation: none;
+    }
+}
+
+
