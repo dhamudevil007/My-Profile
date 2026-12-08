@@ -2009,4 +2009,34 @@ main,
         display: none;
     }
 }
+/* INFINITE SCROLLING PATTERN OVERLAY FOR HERO */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.28;
+    background-image:
+        radial-gradient(rgba(192, 132, 252, 0.35) 1px, transparent 1px),
+        radial-gradient(rgba(212, 175, 55, 0.25) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: 0 0, 24px 24px;
+    animation: heroPatternScroll 40s linear infinite;
+}
+
+@keyframes heroPatternScroll {
+    0% {
+        background-position: 0 0, 24px 24px;
+    }
+    100% {
+        background-position: 0 -480px, 24px -456px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::before {
+        animation: none;
+    }
+}
 ```[cite: 21]
