@@ -2039,4 +2039,52 @@ main,
         animation: none;
     }
 }
+@import url("https://fonts.googleapis.com/css?family=Lobster&display=swap");
+
+body {
+    margin: 0;
+    background: #111111;
+}
+
+.title {
+    font-size: 2.5rem;
+    font-family: "Lobster", cursive;
+}
+
+.wrapper {
+    animation: bgScrollInfinite 100s linear infinite;
+    background: url("https://images.unsplash.com/photo-1465146633011-14f8e0781093?auto=format&fit=crop&w=1600&q=80") repeat,
+        #111111;
+    background-size: 900px auto;
+    color: #eee;
+    height: 100vh;
+    min-width: 360px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+    perspective-origin: 50% 50%;
+}
+
+@keyframes bgScrollInfinite {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 0 -1800px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wrapper {
+        animation: none;
+    }
+}
+
+@media (min-width: 670px) {
+    .title {
+        font-size: 5rem;
+    }
+}
 ```[cite: 21]
