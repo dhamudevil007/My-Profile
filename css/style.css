@@ -1943,3 +1943,78 @@ main,
         transform: translateY(-8px);
     }
 }
+/* PURE CSS HIGH-PERFORMANCE PARTICLE BACKGROUND */
+.css-particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    contain: strict;
+}
+
+.css-particles span {
+    position: absolute;
+    bottom: -24px;
+    border-radius: 50%;
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: floatParticle linear infinite;
+}
+
+/* Neon Violet & Champagne Gold Particle Variants */
+.css-particles span:nth-child(odd) {
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.95) 0%, rgba(168, 85, 247, 0) 70%);
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.55);
+}
+
+.css-particles span:nth-child(even) {
+    background: radial-gradient(circle, rgba(232, 200, 125, 0.9) 0%, rgba(232, 200, 125, 0) 70%);
+    box-shadow: 0 0 10px rgba(232, 200, 125, 0.45);
+}
+
+/* Individual Positions, Sizes, Speeds & Delays */
+.css-particles span:nth-child(1)  { left: 4%;  width: 4px; height: 4px; animation-duration: 14s; animation-delay: 0s;   --drift: 28px; }
+.css-particles span:nth-child(2)  { left: 9%;  width: 6px; height: 6px; animation-duration: 19s; animation-delay: -4s;  --drift: -34px; }
+.css-particles span:nth-child(3)  { left: 14%; width: 3px; height: 3px; animation-duration: 12s; animation-delay: -2s;  --drift: 20px; }
+.css-particles span:nth-child(4)  { left: 19%; width: 7px; height: 7px; animation-duration: 22s; animation-delay: -9s;  --drift: -40px; }
+.css-particles span:nth-child(5)  { left: 24%; width: 4px; height: 4px; animation-duration: 16s; animation-delay: -6s;  --drift: 32px; }
+.css-particles span:nth-child(6)  { left: 29%; width: 5px; height: 5px; animation-duration: 18s; animation-delay: -1s;  --drift: -25px; }
+.css-particles span:nth-child(7)  { left: 34%; width: 3px; height: 3px; animation-duration: 13s; animation-delay: -7s;  --drift: 18px; }
+.css-particles span:nth-child(8)  { left: 39%; width: 6px; height: 6px; animation-duration: 21s; animation-delay: -3s;  --drift: -30px; }
+.css-particles span:nth-child(9)  { left: 44%; width: 4px; height: 4px; animation-duration: 15s; animation-delay: -11s; --drift: 36px; }
+.css-particles span:nth-child(10) { left: 49%; width: 7px; height: 7px; animation-duration: 24s; animation-delay: -5s;  --drift: -22px; }
+.css-particles span:nth-child(11) { left: 54%; width: 3px; height: 3px; animation-duration: 11s; animation-delay: -8s;  --drift: 24px; }
+.css-particles span:nth-child(12) { left: 59%; width: 5px; height: 5px; animation-duration: 17s; animation-delay: -2s;  --drift: -35px; }
+.css-particles span:nth-child(13) { left: 64%; width: 6px; height: 6px; animation-duration: 20s; animation-delay: -12s; --drift: 30px; }
+.css-particles span:nth-child(14) { left: 69%; width: 4px; height: 4px; animation-duration: 14s; animation-delay: -6s;  --drift: -18px; }
+.css-particles span:nth-child(15) { left: 74%; width: 7px; height: 7px; animation-duration: 23s; animation-delay: -10s; --drift: 38px; }
+.css-particles span:nth-child(16) { left: 79%; width: 3px; height: 3px; animation-duration: 12s; animation-delay: -3s;  --drift: -26px; }
+.css-particles span:nth-child(17) { left: 84%; width: 5px; height: 5px; animation-duration: 18s; animation-delay: -14s; --drift: 22px; }
+.css-particles span:nth-child(18) { left: 89%; width: 6px; height: 6px; animation-duration: 21s; animation-delay: -7s;  --drift: -32px; }
+.css-particles span:nth-child(19) { left: 93%; width: 4px; height: 4px; animation-duration: 15s; animation-delay: -1s;  --drift: 26px; }
+.css-particles span:nth-child(20) { left: 97%; width: 5px; height: 5px; animation-duration: 19s; animation-delay: -9s;  --drift: -20px; }
+
+@keyframes floatParticle {
+    0% {
+        transform: translate3d(0, 0, 0) scale(0.7);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.85;
+    }
+    85% {
+        opacity: 0.65;
+    }
+    100% {
+        transform: translate3d(var(--drift, 25px), -108vh, 0) scale(1.15);
+        opacity: 0;
+    }
+}
+
+/* Respect Reduced Motion Accessibility Settings */
+@media (prefers-reduced-motion: reduce) {
+    .css-particles {
+        display: none;
+    }
+}
