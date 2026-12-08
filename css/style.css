@@ -2343,15 +2343,16 @@ main > .section {
 .particle-blob {
     position: absolute;
     top: 50%;
-    right: 5%;
+    right: 4%;
     width: min(43vw, 440px);
     aspect-ratio: 1;
-    transform: translateY(-50%);
+    transform: translate3d(var(--blob-shift-x, 0px), calc(-50% + var(--blob-shift-y, 0px)), 0);
     z-index: 0;
     pointer-events: none;
     display: grid;
     place-items: center;
     mix-blend-mode: screen;
+    opacity: 0.95;
 }
 
 /* Glowing central core */
@@ -2416,6 +2417,7 @@ main > .section {
         0 0 8px var(--particle-color, #a855f7),
         0 0 18px var(--particle-color, #a855f7);
     will-change: transform, opacity;
+    transition: translate 0.35s ease-out;
 }
 
 .blob-particle.blue {
@@ -2432,6 +2434,11 @@ main > .section {
 .hero > *:not(.particle-blob) {
     position: relative;
     z-index: 2;
+}
+
+/* Keep the particle field behind hero text and portrait, but above the hero background. */
+.hero .particle-blob {
+    contain: layout paint;
 }
 
 @keyframes blobPulse {
@@ -2470,7 +2477,7 @@ main > .section {
         top: auto;
         bottom: -35px;
         right: 50%;
-        transform: translateX(50%);
+        transform: translate3d(50%, 0, 0);
         opacity: .7;
     }
 
@@ -2486,5 +2493,3 @@ main > .section {
         animation: none;
     }
 }
-
-
