@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dhamodharan G | C# &amp; ASP.NET Developer</title>
+
+    <meta name="description" content="Dhamodharan G - C# ASP.NET MVC Developer Portfolio. Futuristic dark showcase of skills, projects and engineering journey.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+    <script type="module" src="js/globe.js"></script>
+</head>
+
+<body>
+
+    <div class="animated-bg">
+    <div class="light x1"></div>
+    <div class="light x2"></div>
+    <div class="light x3"></div>
+    <div class="light x4"></div>
+    <div class="light x5"></div>
+    <div class="light x6"></div>
+    <div class="light x7"></div>
+    <div class="light x8"></div>
+    <div class="light x9"></div>
+</div>
+    <!-- SCROLL-REACTIVE LIGHT EFFECT -->
+    <div class="scroll-light-field" id="scrollLightField" aria-hidden="true">
+        <div class="scroll-light-beam"></div>
+        <div class="scroll-light-orb"></div>
+    </div>
+
+    <!-- PURE CSS FLOATING PARTICLE FIELD -->
+    <div class="css-particles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+
+
+    <!-- AMBIENT CURSOR GLOW & TOAST NOTIFICATION -->
+    <div class="cursor-ambient-glow" id="cursorAmbientGlow" aria-hidden="true"></div>
+    <div class="portfolio-toast" id="portfolioToast" role="status" aria-live="polite" hidden></div>
+
+    <!-- GLASS NAVIGATION -->
+    <header class="navbar" id="navbar">
+        <a href="#home" class="logo">
+            <span class="logo-mark" aria-hidden="true">◈</span> DHAMODHARAN<span>.</span>
+        </a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">
+            ☰
+        </button>
+
+        <nav id="navMenu">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Work</a>
+            <a href="#experience">Journey</a>
+            <a href="#contact" class="nav-contact">Start a project →</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- INTERACTIVE 3D HERO -->
+        <section class="hero section" id="home">
+
+            <div class="hero-nebula nebula-right" aria-hidden="true"></div>
+            <div class="hero-nebula nebula-left" aria-hidden="true"></div>
+
+            <!-- STAGGERED PARTICLE BLOB: keep this INSIDE the hero section -->
+            <div class="particle-blob" id="particleBlob" aria-hidden="true">
+                <div class="particle-core"></div>
+                <div class="particle-ring particle-ring-one"></div>
+                <div class="particle-ring particle-ring-two"></div>
+                <div class="particle-field" id="particleField"></div>
+            </div>
+
+            <div class="hero-content reveal-item">
+
+                <div class="availability">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>CHENNAI, INDIA · AVAILABLE FOR PROJECTS</span>
+                </div>
+
+                <p class="hero-intro">C# &amp; .NET SOFTWARE DEVELOPER</p>
+
+                <h1>
+                    Dhamodharan <span class="hero-accent">G.</span>
+                </h1>
+
+                <h2>
+                    Specializing in <span id="typingText">C# &amp; .NET Systems</span>
+                </h2>
+
+                <p class="hero-description">
+                    I design and engineer modern web and database applications with
+                    C#, ASP.NET MVC, and SQL Server—blending clean architecture,
+                    smooth interactions, and high-performance code.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        Explore Work →
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        Start a project
+                    </a>
+                </div>
+
+                <div class="hero-socials">
+                    <a href="https://github.com/dhamudevil007" target="_blank" rel="noopener noreferrer">
+                        GitHub ↗
+                    </a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+                        LinkedIn ↗
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="hero-image-area reveal-item" id="hero3DStage">
+                <div class="hero-orb-glow" aria-hidden="true"></div>
+                <div class="hero-halo outer-halo" aria-hidden="true"></div>
+                <div class="hero-halo inner-halo" aria-hidden="true"></div>
+
+                <div class="hero-3d-frame" id="hero3DCard">
+                    <div class="profile-card">
+                        <img src="images/profile.jpg"
+                             alt="Dhamodharan G portrait"
+                             class="profile-image"
+                             onerror="this.style.display='none';document.getElementById('profileFallback').style.display='flex';">
+
+                        <div id="profileFallback" class="profile-fallback">
+                            DG
+                        </div>
+
+                        <div class="profile-card-label">
+                            <span aria-hidden="true">✦</span>
+                            Dhamodharan G · Developer
+                        </div>
+                    </div>
+
+                    <div class="floating-card floating-top" data-depth="24">
+                        <span class="badge-tag" aria-hidden="true">⚡</span>
+                        <div>
+                            <strong>C# &amp; ASP.NET MVC</strong>
+                            <small>Backend &amp; Web Systems</small>
+                        </div>
+                    </div>
+
+                    <div class="floating-card floating-bottom" data-depth="-20">
+                        <span class="badge-tag" aria-hidden="true">◈</span>
+                        <div>
+                            <strong>SQL Server &amp; UI</strong>
+                            <small>Scalable Architecture</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-scroll" aria-hidden="true">SCROLL TO EXPLORE ↓</div>
+
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="section about-section" id="about">
+
+            <div class="section-heading reveal-item">
+                <span class="section-label">01 · ABOUT</span>
+                <h2>Crafting modern <span class="violet-text">digital experiences</span></h2>
+                <p>Focused on clean code, reliable databases, and thoughtful interfaces.</p>
+            </div>
+
+            <div class="about-grid">
+
+                <div class="about-image-card reveal-item">
+                    <img src="images/about%20image.png.webp"
+                         alt="Dhamodharan G"
+                         onerror="this.style.display='none';">
+                    <div class="about-image-overlay">
+                        <span>DHAMODHARAN G · C# DEVELOPER</span>
+                    </div>
+                </div>
+
+                <div class="about-content reveal-item">
+                    <h3>Turning ideas into scalable web applications.</h3>
+
+                    <p id="aboutDescription">
+                        I am a software developer passionate about building modern web
+                        applications using C#, ASP.NET MVC, and SQL Server. I enjoy
+                        solving real-world engineering problems and crafting responsive
+                        user experiences.
+                    </p>
+
+                    <div class="about-details">
+                        <div>
+                            <span>NAME</span>
+                            <strong>Dhamodharan G</strong>
+                        </div>
+                        <div>
+                            <span>ROLE</span>
+                            <strong>C# &amp; ASP.NET Developer</strong>
+                        </div>
+                        <div>
+                            <span>LOCATION</span>
+                            <strong>Chennai, India</strong>
+                        </div>
+                        <div>
+                            <span>CORE STACK</span>
+                            <strong>C#, MVC, SQL Server, JS</strong>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="btn btn-primary">
+                        Let's Connect →
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SKILLS ANALYTICS DASHBOARD -->
+        <section class="section skills-section skills-dashboard" id="skills">
+
+            <div class="section-heading reveal-item">
+                <span class="section-label">02 · EXPERTISE</span>
+                <h2>Skills <span class="violet-text">&amp; Analytics</span></h2>
+                <p>Technical proficiency, core stack depth, and weekly practice rhythm.</p>
+            </div>
+
+            <div class="skills-dashboard-grid">
+
+                <!-- OVERALL SKILL LEVEL -->
+                <article class="skill-panel overall-panel reveal-item">
+                    <div class="skill-panel-heading">
+                        <div>
+                            <span class="skill-panel-label">OVERALL LEVEL</span>
+                            <h3>Development Progress</h3>
+                        </div>
+                        <span class="skill-live-dot" aria-label="Active"></span>
+                    </div>
+
+                    <div class="skill-gauge" data-progress="78"
+                         role="img" aria-label="Overall skill level 78 percent">
+                        <svg viewBox="0 0 200 130" aria-hidden="true">
+                            <path class="gauge-track"
+                                  d="M 25 110 A 75 75 0 0 1 175 110"></path>
+                            <path class="gauge-value"
+                                  d="M 25 110 A 75 75 0 0 1 175 110"></path>
+                        </svg>
+                        <div class="gauge-center">
+                            <strong><span class="gauge-number">0</span>%</strong>
+                            <small>OVERALL LEVEL</small>
+                        </div>
+                    </div>
+
+                    <div class="gauge-caption">
+                        <span>Growth trajectory</span>
+                        <strong>78%</strong>
+                    </div>
+                </article>
+
+                <!-- TECHNICAL SKILL LEVELS -->
+                <article class="skill-panel technical-panel reveal-item">
+                    <div class="skill-panel-heading">
+                        <div>
+                            <span class="skill-panel-label">CORE STACK</span>
+                            <h3>Technical Depth</h3>
+                        </div>
+                        <span class="skill-panel-symbol" aria-hidden="true">✦</span>
+                    </div>
+
+                    <div class="skill-level-list">
+                        <div class="skill-level-item" data-level="85">
+                            <div class="skill-level-info"><span>C#</span><strong>85%</strong></div>
+                            <div class="skill-level-track"><span class="skill-level-fill"></span></div>
+                        </div>
+
+                        <div class="skill-level-item" data-level="80">
+                            <div class="skill-level-info"><span>ASP.NET MVC</span><strong>80%</strong></div>
+                            <div class="skill-level-track"><span class="skill-level-fill"></span></div>
+                        </div>
+
+                        <div class="skill-level-item" data-level="78">
+                            <div class="skill-level-info"><span>SQL Server</span><strong>78%</strong></div>
+                            <div class="skill-level-track"><span class="skill-level-fill"></span></div>
+                        </div>
+
+                        <div class="skill-level-item" data-level="82">
+                            <div class="skill-level-info"><span>HTML &amp; CSS</span><strong>82%</strong></div>
+                            <div class="skill-level-track"><span class="skill-level-fill"></span></div>
+                        </div>
+
+                        <div class="skill-level-item" data-level="70">
+                            <div class="skill-level-info"><span>JavaScript</span><strong>70%</strong></div>
+                            <div class="skill-level-track"><span class="skill-level-fill"></span></div>
+                        </div>
+
+                        <div class="skill-level-item" data-level="75">
+                            <div class="skill-level-info"><span>Git &amp; GitHub</span><strong>75%</strong></div>
+                            <div class="skill-level-track"><span class="skill-level-fill"></span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- WEEKLY LEARNING ACTIVITY -->
+                <article class="skill-panel activity-panel reveal-item">
+                    <div class="skill-panel-heading">
+                        <div>
+                            <span class="skill-panel-label">CADENCE</span>
+                            <h3>Weekly Practice</h3>
+                        </div>
+                        <span class="activity-period">SAMPLE WEEK</span>
+                    </div>
+
+                    <div class="activity-summary">
+                        <strong>24.5h</strong>
+                        <span>sample weekly practice hours</span>
+                    </div>
+
+                    <div class="activity-bars" role="img"
+                         aria-label="Weekly practice activity chart">
+                        <div class="activity-day"><span class="activity-bar" style="--bar-height:45%"></span><small>MON</small></div>
+                        <div class="activity-day"><span class="activity-bar" style="--bar-height:70%"></span><small>TUE</small></div>
+                        <div class="activity-day"><span class="activity-bar" style="--bar-height:55%"></span><small>WED</small></div>
+                        <div class="activity-day"><span class="activity-bar" style="--bar-height:85%"></span><small>THU</small></div>
+                        <div class="activity-day"><span class="activity-bar" style="--bar-height:65%"></span><small>FRI</small></div>
+                        <div class="activity-day"><span class="activity-bar" style="--bar-height:95%"></span><small>SAT</small></div>
+                        <div class="activity-day"><span class="activity-bar" style="--bar-height:40%"></span><small>SUN</small></div>
+                    </div>
+                    <p class="activity-disclaimer">Illustrative figures — customize with your weekly hours.</p>
+                </article>
+
+                <!-- TOOLS AND TECHNOLOGIES -->
+                <article class="skill-panel tools-panel reveal-item">
+                    <div class="skill-panel-heading">
+                        <div>
+                            <span class="skill-panel-label">WORKSPACE</span>
+                            <h3>Tools &amp; Ecosystem</h3>
+                        </div>
+                    </div>
+
+                    <div class="technology-tags">
+                        <span>C#</span>
+                        <span>.NET</span>
+                        <span>ASP.NET MVC</span>
+                        <span>SQL Server</span>
+                        <span>ADO.NET</span>
+                        <span>JavaScript</span>
+                        <span>jQuery</span>
+                        <span>GitHub</span>
+                        <span>Visual Studio</span>
+                        <span>Postman</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- PROJECTS SHOWCASE -->
+        <section class="section projects-section" id="projects">
+
+            <div class="section-heading reveal-item">
+                <span class="section-label">03 · SELECTED WORK</span>
+                <h2>Featured <span class="violet-text">Projects</span></h2>
+                <p>Builds showcasing web architecture, backend workflows, and interactive UI.</p>
+            </div>
+
+            <div class="project-filters" id="projectFilters" role="group" aria-label="Filter projects by technology">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="csharp">C# / .NET</button>
+                <button type="button" class="filter-btn" data-filter="sql">SQL Server</button>
+                <button type="button" class="filter-btn" data-filter="frontend">Frontend</button>
+            </div>
+
+            <div class="projects-grid" id="projectsContainer">
+
+                <article class="project-card" data-category="E-COMMERCE" data-filter-tags="HTML CSS JavaScript">
+                    <div class="project-banner project-purple">
+                        <div class="project-banner-top">
+                            <span>PROJECT 01</span>
+                            <small>E-COMMERCE</small>
+                        </div>
+                        <div class="project-banner-icon" aria-hidden="true">🛍️</div>
+                    </div>
+                    <h3>NewShop</h3>
+                    <p>A modern online shopping website with product browsing, wishlist, cart and responsive design.</p>
+                    <div class="project-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <a href="https://github.com/dhamudevil007" target="_blank" rel="noopener noreferrer" class="project-link">
+                        View Project →
+                    </a>
+                </article>
+
+                <article class="project-card" data-category="QC APPLICATION" data-filter-tags="C# ASP.NET SQL Server">
+                    <div class="project-banner project-blue">
+                        <div class="project-banner-top">
+                            <span>PROJECT 02</span>
+                            <small>QC APPLICATION</small>
+                        </div>
+                        <div class="project-banner-icon" aria-hidden="true">🎥</div>
+                    </div>
+                    <h3>QCVideo</h3>
+                    <p>A quality control video recording and reporting application concept.</p>
+                    <div class="project-tags">
+                        <span>C#</span>
+                        <span>ASP.NET</span>
+                        <span>SQL Server</span>
+                    </div>
+                    <a href="https://github.com/dhamudevil007" target="_blank" rel="noopener noreferrer" class="project-link">
+                        View Project →
+                    </a>
+                </article>
+
+                <article class="project-card" data-category="PERSONAL WEBSITE" data-filter-tags="HTML CSS JavaScript">
+                    <div class="project-banner project-orange">
+                        <div class="project-banner-top">
+                            <span>PROJECT 03</span>
+                            <small>PERSONAL WEBSITE</small>
+                        </div>
+                        <div class="project-banner-icon" aria-hidden="true">🌐</div>
+                    </div>
+                    <h3>My Portfolio</h3>
+                    <p>My personal portfolio showcasing my skills, projects and professional journey.</p>
+                    <div class="project-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <a href="https://github.com/dhamudevil007/My-Profile" target="_blank" rel="noopener noreferrer" class="project-link">
+                        View Project →
+                    </a>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- VIDEO SECTION -->
+        <section class="section video-section" id="my-video">
+
+            <div class="section-heading reveal-item">
+                <span class="section-label">04 · BEHIND THE CODE</span>
+                <h2>Introduction <span class="violet-text">Reel</span></h2>
+                <p>Get to know me, my technical stack, and my engineering journey.</p>
+            </div>
+
+            <div class="video-wrapper reveal-item">
+                <div class="video-card">
+                    <div class="video-top-bar">
+                        <div class="video-dots" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span>DHAMODHARAN G · INTRODUCTION</span>
+                    </div>
+
+                    <video id="introVideo"
+                           controls
+                           playsinline
+                           preload="metadata"
+                           poster="images/portfolio-banner.png.png">
+                        <source src="videos/video_1.mp4.mp4" type="video/mp4">
+                        Your browser does not support HTML video.
+                    </video>
+
+                    <p id="videoError" class="video-error" hidden>
+                        Video could not be loaded. Please check the video file and path.
+                    </p>
+                </div>
+            </div>
+
+            <div class="video-footer reveal-item">
+                <span>⚡ C# &amp; ASP.NET MVC</span>
+                <span>◈ Full-Stack Builder</span>
+                <span>✦ Continuous Learner</span>
+            </div>
+
+        </section>
+
+        <!-- EXPERIENCE TIMELINE -->
+        <section class="section experience-section" id="experience">
+
+            <div class="section-heading reveal-item">
+                <span class="section-label">05 · JOURNEY</span>
+                <h2>Experience &amp; <span class="violet-text">Growth</span></h2>
+                <p>Building practical systems and sharpening core software engineering skills.</p>
+            </div>
+
+            <div class="timeline">
+
+                <div class="timeline-item reveal-item">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-content">
+                        <span>SOFTWARE DEVELOPMENT</span>
+                        <h3>Web &amp; Database Application Engineering</h3>
+                        <p>
+                            Developing and maintaining web features, admin tools,
+                            reporting workflows, and SQL Server stored procedures with C# and ASP.NET.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal-item">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-content">
+                        <span>ARCHITECTURE &amp; UI</span>
+                        <h3>C#, ASP.NET MVC &amp; Interactive Frontends</h3>
+                        <p>
+                            Building structured MVC applications, clean REST endpoints,
+                            and responsive user interfaces with HTML, CSS, and JavaScript.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="section contact-section" id="contact">
+
+            <div class="section-heading reveal-item">
+                <span class="section-label">06 · CONTACT</span>
+                <h2>Let's build something <span class="violet-text">extraordinary</span></h2>
+                <p>Have a project or opportunity in mind? Let's connect.</p>
+            </div>
+
+            <div class="contact-grid">
+
+                <div class="contact-info reveal-item">
+                    <h3>Start a Conversation</h3>
+                    <p>
+                        Reach out for software development opportunities,
+                        collaborations, or web application projects.
+                    </p>
+
+                    <a href="mailto:dhamodharandhamu479@gmail.com">
+                        ✉️ dhamodharandhamu479@gmail.com ↗
+                    </a>
+                    <button type="button" id="copyEmailBtn" class="copy-email-btn">
+                        Copy Email Address
+                    </button>
+                    <a href="https://github.com/dhamudevil007" target="_blank" rel="noopener noreferrer">
+                        🐙 GitHub · @dhamudevil007 ↗
+                    </a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+                        💼 LinkedIn ↗
+                    </a>
+                </div>
+
+                <form id="contactForm" class="contact-form reveal-item">
+                    <label for="contactName">Your Name</label>
+                    <input type="text" id="contactName" placeholder="Enter your name" required>
+
+                    <label for="contactEmail">Your Email</label>
+                    <input type="email" id="contactEmail" placeholder="Enter your email" required>
+
+                    <label for="contactMessage">Message</label>
+                    <textarea id="contactMessage" rows="5" placeholder="Write your message..." required></textarea>
+
+                    <button type="submit" class="btn btn-primary">
+                        Start a project →
+                    </button>
+
+                    <p class="form-note">
+                        Opens your default email client with your message pre-filled.
+                    </p>
+                </form>
+
+            </div>
+
+        </section>
+
+        
+<!-- 3D HOLOGRAPHIC GLOBE -->
+<section id="globe-section" class="globe-section">
+
+    <div class="globe-heading">
+        <span class="globe-tag">EXPLORE MY DIGITAL WORLD</span>
+        <h2>Welcome to My <span>Universe</span></h2>
+        <p>Building the future with C#, .NET and SQL Server.</p>
+    </div>
+
+    <div class="globe-container">
+        <canvas id="globeCanvas"></canvas>
+
+        <div class="globe-label globe-label-left">
+            <span class="globe-dot"></span>
+            C# DEVELOPER
+        </div>
+
+        <div class="globe-label globe-label-right">
+            <span class="globe-dot"></span>
+            .NET ENGINEER
+        </div>
+    </div>
+
+    <div class="globe-caption">
+        <span>✦</span> INTERACTIVE DIGITAL EXPERIENCE <span>✦</span>
+    </div>
+
+</section>
+
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <a href="#home" class="logo"><span class="logo-mark" aria-hidden="true">◈</span> DHAMODHARAN<span>.</span></a>
+        <p>Designed &amp; Engineered by Dhamodharan G</p>
+        <p class="copyright">
+            © <span id="currentYear"></span> Dhamodharan G. All rights reserved.
+        </p>
+        <a href="#home" class="back-top">Back to Top ↑</a>
+    </footer>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div class="project-modal-backdrop" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="project-modal-card">
+            <button type="button" class="modal-close" id="modalClose" aria-label="Close project details">×</button>
+            <span class="modal-category" id="modalCategory">PROJECT</span>
+            <h3 id="modalTitle">Project Title</h3>
+            <p id="modalDescription"></p>
+            <div class="project-tags" id="modalTags"></div>
+            <div class="modal-actions">
+                <a id="modalLink" href="#contact" class="btn btn-primary">View Repository ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- LINK OPEN TO CLOSE SESSION BAR & OVERLAY -->
+    <div class="link-transition-bar" id="linkTransitionBar" aria-hidden="true"></div>
+
+    <div class="link-session-backdrop" id="linkSessionBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="linkSessionTitle">
+        <div class="link-session-window">
+            <div class="link-session-header">
+                <div class="link-session-status">
+                    <span class="session-pulse-dot" aria-hidden="true"></span>
+                    <strong id="linkSessionTitle">Opening Link...</strong>
+                </div>
+                <div class="link-session-controls">
+                    <a id="linkSessionExternal" href="#" target="_blank" rel="noopener noreferrer" class="session-ext-btn">
+                        Open in New Tab ↗
+                    </a>
+                    <button type="button" id="closeLinkSessionBtn" class="session-close-btn" aria-label="Close link session">
+                        Close ✕
+                    </button>
+                </div>
+            </div>
+            <div class="link-session-meta">
+                <span id="linkSessionUrl"></span>
+            </div>
+            <iframe id="linkSessionFrame" title="External Link Preview" loading="lazy"></iframe>
+            <div class="link-session-fallback" id="linkSessionFallback">
+                <p>Some websites block embedded frames (`X-Frame-Options`). You can still keep this session active or open directly in a new tab.</p>
+            </div>
+        </div>
+    </div>
+    <!-- Anime.js must load before the particle animation file -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+    <script src="js/particle-blob.js" defer></script>
+</body>
+</html>
