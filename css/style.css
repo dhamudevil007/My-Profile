@@ -2188,5 +2188,88 @@ html {
     }
 }
 
+/* FULL PAGE ANIMATED BACKGROUND */
 
-```[cite: 21]
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+    overflow-x: hidden;
+    background: #080312 !important;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Background layer */
+.animated-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(
+        circle at center,
+        #35134e,
+        #160b29 60%,
+        #05030b
+    );
+}
+
+/* Particles */
+.animated-bg .light {
+    position: absolute;
+    top: 110%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0;
+    box-shadow:
+        0 0 10px #c084fc,
+        0 0 25px #9333ea,
+        0 0 40px #7e22ce;
+    animation: floatUp linear infinite;
+}
+
+.x1 { left: 5%; animation-duration: 5s; }
+.x2 { left: 15%; animation-duration: 7s; animation-delay: 1s; }
+.x3 { left: 25%; animation-duration: 4s; animation-delay: 2s; }
+.x4 { left: 35%; animation-duration: 6s; animation-delay: 1s; }
+.x5 { left: 50%; animation-duration: 8s; animation-delay: 3s; }
+.x6 { left: 65%; animation-duration: 4.5s; animation-delay: 2s; }
+.x7 { left: 75%; animation-duration: 6s; animation-delay: 1.5s; }
+.x8 { left: 85%; animation-duration: 5s; animation-delay: 2s; }
+.x9 { left: 95%; animation-duration: 7s; animation-delay: 3s; }
+
+@keyframes floatUp {
+    0% {
+        top: 110%;
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: .8;
+    }
+
+    100% {
+        top: -10%;
+        opacity: 0;
+    }
+}
+
+/* Remove opaque backgrounds that hide the effect */
+header,
+main,
+section,
+footer {
+    background-color: transparent;
+}
+
+
