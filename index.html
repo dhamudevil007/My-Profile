@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/parallax-3d.css">
     <link rel="stylesheet" href="css/cinematic-scroll.css">
+    <link rel="stylesheet" href="css/tech-universe.css">
     <script src="js/app.js" defer></script>
     <script type="module" src="js/globe.js"></script>
     <script src="js/project-showcase.js" defer></script>
@@ -621,6 +622,117 @@
 
 </section>
 
+        
+<!-- 3D TECH SOLAR SYSTEM -->
+<section id="tech-universe" class="tech-universe-section">
+
+    <div class="universe-heading">
+        <span class="universe-label">MY DEVELOPER UNIVERSE</span>
+
+        <h2>
+            Explore My
+            <span>Tech Universe</span>
+        </h2>
+
+        <p>
+            Technologies powering my development journey.
+            Explore the universe of my skills.
+        </p>
+    </div>
+
+    <div class="universe-scene" id="universeScene">
+
+        <div class="universe-stars"></div>
+
+        <div class="universe-glow"></div>
+
+        <div class="universe-system" id="universeSystem">
+
+            <!-- Orbit paths -->
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit orbit-three"></div>
+
+            <!-- Central developer planet -->
+            <div class="central-planet">
+                <div class="planet-core">
+                    <span class="planet-symbol">DG</span>
+                    <span class="planet-caption">DEVELOPER</span>
+                </div>
+            </div>
+
+            <!-- Technology planets -->
+            <div class="tech-orbit orbit-one-path">
+                <div class="tech-planet planet-csharp"
+                     data-tech="C#"
+                     data-description="Object Oriented Programming">
+                    <span>C#</span>
+                </div>
+            </div>
+
+            <div class="tech-orbit orbit-two-path">
+                <div class="tech-planet planet-dotnet"
+                     data-tech=".NET"
+                     data-description="ASP.NET MVC Development">
+                    <span>.NET</span>
+                </div>
+            </div>
+
+            <div class="tech-orbit orbit-three-path">
+                <div class="tech-planet planet-sql"
+                     data-tech="SQL"
+                     data-description="SQL Server & Stored Procedures">
+                    <span>SQL</span>
+                </div>
+            </div>
+
+            <div class="tech-orbit orbit-four-path">
+                <div class="tech-planet planet-js"
+                     data-tech="JS"
+                     data-description="JavaScript & jQuery">
+                    <span>JS</span>
+                </div>
+            </div>
+
+            <div class="tech-orbit orbit-five-path">
+                <div class="tech-planet planet-html"
+                     data-tech="HTML"
+                     data-description="HTML & CSS">
+                    <span>HTML</span>
+                </div>
+            </div>
+
+            <div class="tech-orbit orbit-six-path">
+                <div class="tech-planet planet-git"
+                     data-tech="GIT"
+                     data-description="Git & GitHub">
+                    <span>GIT</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="universe-info" id="universeInfo">
+            <span class="universe-info-title">
+                SELECT A TECHNOLOGY
+            </span>
+
+            <h3 id="universeTechName">My Tech Universe</h3>
+
+            <p id="universeTechDescription">
+                Click any orbiting planet to explore my technologies.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="universe-hint">
+        ✦ Click a planet to explore · Move your mouse to interact
+    </div>
+
+</section>
+
+
 
     </main>
 
@@ -689,5 +801,6 @@
 <script src="js/project-showcase.js" defer></script>
  <script src="js/cinematic-scroll.js" defer></script>  
 <script src="js/parallax-3d.js" defer></script>
+    <script src="js/tech-universe.js" defer></script>
 </body>
 </html>
