@@ -3,67 +3,38 @@
     "use strict";
 
     function initializeCinematicScroll() {
-
-        const sections = document.querySelectorAll(
-            "section:not(#home)"
-        );
+        const sections = document.querySelectorAll("section:not(#home)");
 
         if (!sections.length) return;
 
-        // Accessibility: disable animation if requested
-        if (
-            window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-            ).matches
-        ) {
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        if (reducedMotion || !("IntersectionObserver" in window)) {
             sections.forEach(section => {
-                section.classList.add("is-visible");
+                section.classList.add("cinematic-reveal", "is-visible");
             });
             return;
         }
 
-        // Add cinematic reveal class
         sections.forEach(section => {
             section.classList.add("cinematic-reveal");
         });
 
-        // Browser fallback
-        if (!("IntersectionObserver" in window)) {
-            sections.forEach(section => {
-                section.classList.add("is-visible");
+        const observer = new IntersectionObserver((entries, observerInstance) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observerInstance.unobserve(entry.target);
+                }
             });
-            return;
-        }
-
-        const observer = new IntersectionObserver(
-            (entries, observerInstance) => {
-
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting) {
-
-                        entry.target.classList.add(
-                            "is-visible"
-                        );
-
-                        // Animate only once
-                        observerInstance.unobserve(
-                            entry.target
-                        );
-                    }
-
-                });
-
-            },
-            {
-                threshold: 0.15,
-                rootMargin: "0px 0px -60px 0px"
-            }
-        );
-
-        sections.forEach(section => {
-            observer.observe(section);
+        }, {
+            threshold: 0.15,
+            rootMargin: "0px 0px -60px 0px"
         });
+
+        sections.forEach(section => observer.observe(section));
     }
 
     if (document.readyState === "loading") {
@@ -75,5 +46,4 @@
     } else {
         initializeCinematicScroll();
     }
-
 })();
