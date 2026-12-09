@@ -4,18 +4,15 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-   // REEL-STYLE STAGGERED ENTRANCE FOR CARDS
-// REEL-STYLE STAGGERED ENTRANCE FOR CARDS
+/* CINEMATIC KINETIC CARD REVEAL */
 const motionTargets = document.querySelectorAll(
     ".project-card, .skill-panel, .timeline-item"
 );
 
 motionTargets.forEach(function (el, idx) {
-    el.classList.add("reel-motion-card");
+    el.classList.add("reel-motion-card", "reveal-item");
     el.style.transitionDelay = Math.min(idx * 65, 390) + "ms";
 });
-});
-
     // 1. GLASS NAVBAR SCROLL STATE
     const navbar = document.getElementById("navbar");
     if (navbar) {
