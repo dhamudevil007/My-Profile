@@ -1,0 +1,130 @@
+
+.space-section {
+    position: relative;
+    min-height: 850px;
+    padding: 100px 20px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center,
+        #211044 0%, #0b0618 48%, #03020a 100%);
+    color: white;
+}
+
+.space-heading {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.space-heading span {
+    color: #c49aff;
+    letter-spacing: 5px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.space-heading h2 {
+    font-size: clamp(32px, 5vw, 58px);
+    margin: 18px 0;
+    font-weight: 800;
+}
+
+.space-heading strong {
+    background: linear-gradient(90deg, #b36cff, #55c8ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.space-heading p {
+    color: #b8abc9;
+}
+
+.space-stage {
+    width: 100%;
+    max-width: 1100px;
+    height: 570px;
+    margin: auto;
+    position: relative;
+    border: 1px solid rgba(177, 111, 255, .18);
+    border-radius: 25px;
+    overflow: hidden;
+    background: radial-gradient(circle, #160d2b, #05030c 75%);
+    box-shadow: 0 0 80px rgba(132, 64, 255, .15);
+}
+
+#spaceCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+#spaceCanvas:active {
+    cursor: grabbing;
+}
+
+.space-overlay {
+    position: absolute;
+    left: 25px;
+    bottom: 25px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.space-info {
+    width: min(330px, calc(100vw - 80px));
+    padding: 18px 22px;
+    border: 1px solid rgba(184, 133, 255, .35);
+    border-radius: 16px;
+    background: rgba(10, 5, 24, .75);
+    backdrop-filter: blur(15px);
+}
+
+.space-info span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #bd8aff;
+}
+
+.space-info h3 {
+    font-size: 21px;
+    margin: 10px 0;
+}
+
+.space-info p {
+    color: #c4bad5;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.space-hint {
+    text-align: center;
+    color: #a99abf;
+    font-size: 12px;
+    margin-top: 22px;
+}
+
+@media(max-width: 600px) {
+    .space-section {
+        padding: 65px 12px;
+        min-height: 650px;
+    }
+
+    .space-stage {
+        height: 480px;
+    }
+
+    .space-overlay {
+        left: 12px;
+        bottom: 12px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .space-section {
+        scroll-behavior: auto;
+    }
+}
