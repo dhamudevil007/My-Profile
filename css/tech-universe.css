@@ -1,0 +1,412 @@
+
+/* =========================================
+   3D TECH SOLAR SYSTEM
+   Dark Space + Purple Theme
+========================================= */
+
+.tech-universe-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 110px 20px;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 50% 45%,
+            rgba(91, 33, 182, .17),
+            transparent 55%),
+        linear-gradient(180deg, #090613, #10091d 55%, #080510);
+}
+
+.universe-heading {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.universe-label {
+    color: #c084fc;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.universe-heading h2 {
+    margin: 15px 0;
+    color: #fff;
+    font-size: clamp(32px, 5vw, 55px);
+    font-weight: 900;
+}
+
+.universe-heading h2 span {
+    display: block;
+    color: #c084fc;
+    text-shadow: 0 0 25px rgba(168, 85, 247, .5);
+}
+
+.universe-heading p {
+    color: #b8a9cb;
+    line-height: 1.8;
+}
+
+/* Main 3D scene */
+.universe-scene {
+    --scene-rotate-x: 0deg;
+    --scene-rotate-y: 0deg;
+
+    position: relative;
+    width: min(100%, 900px);
+    height: 650px;
+    margin: auto;
+    overflow: hidden;
+    border: 1px solid rgba(192, 132, 252, .17);
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at center,
+            rgba(109, 40, 217, .13),
+            transparent 60%),
+        rgba(12, 7, 24, .8);
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, .35),
+        inset 0 0 50px rgba(139, 92, 246, .07);
+    perspective: 1100px;
+}
+
+/* Stars */
+.universe-stars {
+    position: absolute;
+    inset: 0;
+    opacity: .7;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, #fff, transparent),
+        radial-gradient(2px 2px at 80% 15%, #c084fc, transparent),
+        radial-gradient(1px 1px at 30% 75%, #fff, transparent),
+        radial-gradient(2px 2px at 70% 85%, #a78bfa, transparent),
+        radial-gradient(1px 1px at 50% 10%, #fff, transparent),
+        radial-gradient(1px 1px at 90% 55%, #fff, transparent),
+        radial-gradient(2px 2px at 15% 60%, #c084fc, transparent);
+    background-size: 260px 260px;
+    animation: universeStarsMove 35s linear infinite;
+}
+
+@keyframes universeStarsMove {
+    from { background-position: 0 0; }
+    to { background-position: 260px 260px; }
+}
+
+/* Purple central glow */
+.universe-glow {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: rgba(126, 34, 206, .22);
+    filter: blur(90px);
+    pointer-events: none;
+}
+
+/* System */
+.universe-system {
+    position: absolute;
+    width: 540px;
+    height: 540px;
+    top: 43%;
+    left: 50%;
+    transform:
+        translate(-50%, -50%)
+        rotateX(var(--scene-rotate-x))
+        rotateY(var(--scene-rotate-y));
+    transform-style: preserve-3d;
+    transition: transform .2s ease-out;
+}
+
+/* Orbit rings */
+.orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px solid rgba(192, 132, 252, .23);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotateX(65deg);
+    box-shadow: 0 0 15px rgba(168, 85, 247, .08);
+}
+
+.orbit-one {
+    width: 220px;
+    height: 220px;
+}
+
+.orbit-two {
+    width: 365px;
+    height: 365px;
+}
+
+.orbit-three {
+    width: 510px;
+    height: 510px;
+}
+
+/* Central planet */
+.central-planet {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 125px;
+    height: 125px;
+    transform: translate(-50%, -50%) translateZ(45px);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%,
+        #e9d5ff, #a855f7 30%, #581c87 68%, #160825);
+    box-shadow:
+        0 0 25px #a855f7,
+        0 0 65px rgba(168, 85, 247, .7),
+        inset -12px -12px 25px rgba(0, 0, 0, .55),
+        inset 5px 5px 15px rgba(255, 255, 255, .35);
+    animation: centralPlanetFloat 4s ease-in-out infinite;
+}
+
+@keyframes centralPlanetFloat {
+    0%, 100% { margin-top: 0; }
+    50% { margin-top: -9px; }
+}
+
+.planet-core {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.planet-symbol {
+    color: white;
+    font-size: 34px;
+    font-weight: 900;
+    text-shadow: 0 0 15px white;
+}
+
+.planet-caption {
+    color: #f3e8ff;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+/* Orbiting technology wrappers */
+.tech-orbit {
+    position: absolute;
+    border: 0;
+    border-radius: 50%;
+    animation: techOrbitSpin var(--orbit-speed, 18s) linear infinite;
+    transform-origin: center center;
+}
+
+@keyframes techOrbitSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.orbit-one-path {
+    inset: 29%;
+    --orbit-speed: 13s;
+}
+
+.orbit-two-path {
+    inset: 15%;
+    --orbit-speed: 18s;
+    animation-direction: reverse;
+}
+
+.orbit-three-path {
+    inset: 2%;
+    --orbit-speed: 23s;
+}
+
+.orbit-four-path {
+    inset: 29%;
+    --orbit-speed: 17s;
+    animation-direction: reverse;
+}
+
+.orbit-five-path {
+    inset: 15%;
+    --orbit-speed: 22s;
+}
+
+.orbit-six-path {
+    inset: 2%;
+    --orbit-speed: 28s;
+    animation-direction: reverse;
+}
+
+/* Technology planets */
+.tech-planet {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .4);
+    border-radius: 50%;
+    color: white;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    user-select: none;
+    transform: translate(-50%, -50%);
+    box-shadow:
+        0 0 18px rgba(168, 85, 247, .55),
+        inset 0 0 15px rgba(255, 255, 255, .12);
+    transition:
+        box-shadow .3s ease,
+        scale .3s ease,
+        border-color .3s ease;
+}
+
+.tech-planet:hover,
+.tech-planet.active {
+    scale: 1.2;
+    border-color: #fff;
+    box-shadow:
+        0 0 20px #c084fc,
+        0 0 45px rgba(168, 85, 247, .9);
+}
+
+.planet-csharp {
+    background: radial-gradient(circle at 30% 25%, #c4b5fd, #6d28d9 65%, #1e0b40);
+}
+
+.planet-dotnet {
+    background: radial-gradient(circle at 30% 25%, #e9d5ff, #9333ea 65%, #26083d);
+}
+
+.planet-sql {
+    background: radial-gradient(circle at 30% 25%, #bfdbfe, #2563eb 65%, #101b49);
+}
+
+.planet-js {
+    background: radial-gradient(circle at 30% 25%, #fef08a, #ca8a04 65%, #422006);
+}
+
+.planet-html {
+    background: radial-gradient(circle at 30% 25%, #fed7aa, #ea580c 65%, #431407);
+}
+
+.planet-git {
+    background: radial-gradient(circle at 30% 25%, #fecaca, #dc2626 65%, #450a0a);
+}
+
+/* Info panel */
+.universe-info {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    bottom: 24px;
+    width: min(90%, 380px);
+    padding: 16px 20px;
+    transform: translateX(-50%);
+    text-align: center;
+    border: 1px solid rgba(192, 132, 252, .25);
+    border-radius: 16px;
+    background: rgba(15, 8, 29, .88);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .3);
+}
+
+.universe-info-title {
+    color: #c084fc;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.universe-info h3 {
+    margin: 7px 0;
+    color: #fff;
+    font-size: 19px;
+}
+
+.universe-info p {
+    margin: 0;
+    color: #b8a9cb;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.universe-hint {
+    margin-top: 22px;
+    text-align: center;
+    color: #c4b5fd;
+    font-size: 12px;
+    letter-spacing: .5px;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+    .tech-universe-section {
+        padding: 75px 12px;
+    }
+
+    .universe-scene {
+        height: 530px;
+    }
+
+    .universe-system {
+        width: 390px;
+        height: 390px;
+        top: 39%;
+    }
+
+    .orbit-one {
+        width: 165px;
+        height: 165px;
+    }
+
+    .orbit-two {
+        width: 270px;
+        height: 270px;
+    }
+
+    .orbit-three {
+        width: 370px;
+        height: 370px;
+    }
+
+    .central-planet {
+        width: 95px;
+        height: 95px;
+    }
+
+    .planet-symbol {
+        font-size: 27px;
+    }
+
+    .tech-planet {
+        width: 48px;
+        height: 48px;
+        font-size: 11px;
+    }
+
+    .universe-info {
+        bottom: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .universe-stars,
+    .central-planet,
+    .tech-orbit {
+        animation: none !important;
+    }
+
+    .universe-system {
+        transition: none;
+    }
+}
