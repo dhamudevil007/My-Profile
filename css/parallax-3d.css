@@ -1,0 +1,152 @@
+
+/* =========================================
+   3D PARALLAX MOUSE MOVEMENT
+   Dark Space + Purple Theme
+========================================= */
+
+#home {
+    position: relative;
+    isolation: isolate;
+    perspective: 1200px;
+    overflow: hidden;
+}
+
+/* Parallax layers */
+.parallax-layer {
+    --move-x: 0px;
+    --move-y: 0px;
+
+    transform: translate3d(
+        var(--move-x),
+        var(--move-y),
+        0
+    );
+
+    transition: transform 0.15s ease-out;
+    will-change: transform;
+}
+
+/* Hero content depth */
+#home .hero-content {
+    position: relative;
+    z-index: 3;
+    transform:
+        translate3d(
+            var(--hero-x, 0px),
+            var(--hero-y, 0px),
+            30px
+        );
+
+    transition: transform 0.2s ease-out;
+}
+
+/* Profile card 3D tilt */
+#home .profile-card {
+    --rotate-x: 0deg;
+    --rotate-y: 0deg;
+
+    transform:
+        perspective(1000px)
+        rotateX(var(--rotate-x))
+        rotateY(var(--rotate-y))
+        translateZ(35px);
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform 0.18s ease-out,
+        box-shadow 0.3s ease;
+
+    will-change: transform;
+}
+
+/* Glowing border */
+#home .profile-card::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: inherit;
+
+    background: linear-gradient(
+        135deg,
+        #a855f7,
+        #ec4899,
+        #6366f1,
+        #a855f7
+    );
+
+    background-size: 300% 300%;
+    animation: parallaxGlow 5s ease infinite;
+    opacity: 0.5;
+    filter: blur(12px);
+    pointer-events: none;
+}
+
+@keyframes parallaxGlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Floating tech cards */
+#home .floating-card {
+    animation: floatTech 5s ease-in-out infinite;
+    transform-style: preserve-3d;
+}
+
+#home .floating-card:nth-child(2) {
+    animation-delay: -1.5s;
+}
+
+#home .floating-card:nth-child(3) {
+    animation-delay: -3s;
+}
+
+@keyframes floatTech {
+    0%, 100% {
+        transform: translateY(0) translateZ(20px);
+    }
+
+    50% {
+        transform: translateY(-14px) translateZ(35px);
+    }
+}
+
+/* Ambient pointer glow */
+#home .parallax-pointer-glow {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+
+    background: radial-gradient(
+        circle,
+        rgba(168, 85, 247, 0.19),
+        rgba(168, 85, 247, 0.04) 45%,
+        transparent 70%
+    );
+
+    transform: translate(-50%, -50%);
+    left: var(--pointer-x, 50%);
+    top: var(--pointer-y, 50%);
+
+    transition: left 0.12s linear, top 0.12s linear;
+}
+
+/* Mobile and accessibility */
+@media (max-width: 768px),
+       (hover: none),
+       (prefers-reduced-motion: reduce) {
+
+    #home .profile-card,
+    #home .hero-content,
+    .parallax-layer {
+        transform: none !important;
+    }
+
+    #home .parallax-pointer-glow {
+        display: none;
+    }
+}
