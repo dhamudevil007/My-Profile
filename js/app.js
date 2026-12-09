@@ -352,7 +352,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const progress = dashboard.querySelector(".gauge-value");
             if (!gauge || !number || !progress) return;
 
-            const value = Math.min(100, Math.max(0, Number(gauge.dataset.progress) || 0));
+            const value = Math.min( 100,Math.max(0, Number(gauge.dataset.progress) || 0));100, Math.max(0, Number(gauge.dataset.progress) || 0));
             const circumference = 236;
             const duration = 1800;
 
