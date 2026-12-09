@@ -1,0 +1,88 @@
+
+/* =================================
+   CINEMATIC SCROLL ANIMATION
+================================= */
+
+.cinematic-reveal {
+    opacity: 0;
+    transform: perspective(1200px)
+               translateY(90px)
+               translateZ(-100px)
+               scale(0.88)
+               rotateX(7deg);
+
+    filter: blur(8px);
+
+    transition:
+        opacity 1s ease,
+        transform 1.1s cubic-bezier(.16, 1, .3, 1),
+        filter 1s ease;
+
+    transform-origin: center bottom;
+    will-change: transform, opacity, filter;
+}
+
+.cinematic-reveal.is-visible {
+    opacity: 1;
+
+    transform: perspective(1200px)
+               translateY(0)
+               translateZ(0)
+               scale(1)
+               rotateX(0deg);
+
+    filter: blur(0);
+}
+
+/* Subtle animation for content inside sections */
+.cinematic-reveal .project-card,
+.cinematic-reveal .skill-card,
+.cinematic-reveal .timeline-item {
+    transition:
+        transform .7s ease,
+        opacity .7s ease;
+}
+
+/* Different depth for alternate sections */
+.cinematic-reveal:nth-of-type(even).is-visible {
+    animation: cinematicSectionIn 1.2s ease both;
+}
+
+@keyframes cinematicSectionIn {
+    0% {
+        transform: perspective(1200px)
+                   translateY(60px)
+                   scale(.94);
+    }
+
+    100% {
+        transform: perspective(1200px)
+                   translateY(0)
+                   scale(1);
+    }
+}
+
+/* Mobile optimization */
+@media (max-width: 768px) {
+    .cinematic-reveal {
+        transform: translateY(45px) scale(.96);
+        filter: blur(4px);
+        transition: all .7s ease;
+    }
+
+    .cinematic-reveal.is-visible {
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .cinematic-reveal,
+    .cinematic-reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        animation: none;
+        transition: none;
+    }
+}
