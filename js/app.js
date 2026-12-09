@@ -4,6 +4,13 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+   // REEL-STYLE STAGGERED ENTRANCE FOR CARDS
+const motionTargets = document.querySelectorAll(".project-card, .skill-panel, .timeline-item");
+motionTargets.forEach(function (el, idx) {
+    el.classList.add("reel-motion-card");
+    el.style.transitionDelay = Math.min(idx * 65, 390) + "ms";
+});
+
     // 1. GLASS NAVBAR SCROLL STATE
     const navbar = document.getElementById("navbar");
     if (navbar) {
@@ -654,9 +661,4 @@ document.addEventListener("DOMContentLoaded", function () {
     }, { passive: true });
 
 });
-// REEL-STYLE STAGGERED ENTRANCE FOR CARDS
-const motionTargets = document.querySelectorAll(".project-card, .skill-panel, .timeline-item");
-motionTargets.forEach(function (el, idx) {
-    el.classList.add("reel-motion-card");
-    el.style.transitionDelay = Math.min(idx * 65, 390) + "ms";
-});
+
