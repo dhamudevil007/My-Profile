@@ -2493,3 +2493,14 @@ main > .section {
         animation: none;
     }
 }
+.orbit-four-path {
+    animation-delay: -7s;
+}
+
+.orbit-five-path {
+    animation-delay: -9s;
+}
+
+.orbit-six-path {
+    animation-delay: -13s;
+}
