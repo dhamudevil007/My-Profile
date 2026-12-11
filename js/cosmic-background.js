@@ -393,8 +393,6 @@ import { gsap } from "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm";
         const clock = new THREE.Clock();
 
         function updateObjectPositions() {
-            rocket.position.x = rocket.userData.travel * (viewport.halfWidth + 1.5);
-            rocket.position.y = 1.8;
             const starAttribute = starGeometry.attributes.position;
             const distantAttribute = distantGeometry.attributes.position;
 
@@ -426,6 +424,13 @@ import { gsap } from "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm";
                 asteroid.position.x = asteroid.userData.normalizedX * viewport.halfWidth;
                 asteroid.position.y = asteroid.userData.normalizedY * viewport.halfHeight;
             });
+
+            updateRocketPosition();
+        }
+
+        function updateRocketPosition() {
+            rocket.position.x = rocket.userData.travel * (viewport.halfWidth + 1.5);
+            rocket.position.y = 1.8;
         }
 
         function resizeScene() {
@@ -451,10 +456,10 @@ import { gsap } from "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm";
         }
         window.addEventListener("resize", resizeScene, { passive: true });
 
-        const activeTweens = [];
+        const activeTweens = new Set();
         const meteorTimers = new Set();
         if (!reducedMotion) {
-            activeTweens.push(gsap.fromTo(
+            activeTweens.add(gsap.fromTo(
                 rocket.userData,
                 { travel: -1 },
                 {
@@ -463,10 +468,10 @@ import { gsap } from "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm";
                     ease: "none",
                     repeat: -1,
                     repeatDelay: 3,
-                    onUpdate: updateObjectPositions
+                    onUpdate: updateRocketPosition
                 }
             ));
-            activeTweens.push(gsap.to([flame.scale, innerFlame.scale], {
+            activeTweens.add(gsap.to([flame.scale, innerFlame.scale], {
                 y: 1.24,
                 x: 1.12,
                 duration: 0.42,
@@ -478,7 +483,7 @@ import { gsap } from "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm";
 
             satellites.forEach((satellite, index) => {
                 const config = satellite.userData.config;
-                activeTweens.push(gsap.fromTo(
+                activeTweens.add(gsap.fromTo(
                     satellite.userData,
                     { float: 0 },
                     {
@@ -516,7 +521,8 @@ import { gsap } from "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm";
                 meteor.group.visible = true;
                 meteor.group.position.set(startX, startY, 2);
 
-                activeTweens.push(gsap.fromTo(
+                let tween;
+                tween = gsap.fromTo(
                     meteor.group.userData,
                     { progress: 0 },
                     {
@@ -534,10 +540,12 @@ import { gsap } from "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm";
                         },
                         onComplete: () => {
                             meteor.group.visible = false;
+                            activeTweens.delete(tween);
                             scheduleMeteor(meteor);
                         }
                     }
-                ));
+                );
+                activeTweens.add(tween);
             }, delay);
             meteorTimers.add(timer);
         }
@@ -667,6 +675,7 @@ import { gsap } from "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm";
             document.removeEventListener("visibilitychange", handleVisibilityChange);
             resizeObserver?.disconnect();
             activeTweens.forEach(tween => tween.kill());
+            activeTweens.clear();
             meteorTimers.forEach(timer => window.clearTimeout(timer));
             renderer.dispose();
         }, { once: true });
