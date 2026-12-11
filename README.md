@@ -39,8 +39,8 @@ My-Profile/
 ├── css/style.css
 ├── js/app.js
 ├── data/profile.json
-├── images/profile.jpg
-└── videos/portfolio-video.mp4
+├── images/about image.png.webp
+└── videos/video_1.mp4.mp4
 ```
 
 ## Live Website

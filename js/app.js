@@ -361,7 +361,7 @@ motionTargets.forEach(function (el, idx) {
             const progress = dashboard.querySelector(".gauge-value");
             if (!gauge || !number || !progress) return;
 
-            const value = Math.min( 100,Math.max(0, Number(gauge.dataset.progress) || 0));100, Math.max(0, Number(gauge.dataset.progress) || 0));
+            const value = Math.min(100, Math.max(0, Number(gauge.dataset.progress) || 0));
             const circumference = 236;
             const duration = 1800;
 
@@ -457,9 +457,43 @@ motionTargets.forEach(function (el, idx) {
                         copyEmailBtn.textContent = "Copy Email Address";
                         copyEmailBtn.classList.remove("copied");
                     }, 1800);
+                }).catch(function () {
+                    copyEmailFallback(emailText);
                 });
+            } else {
+                copyEmailFallback(emailText);
             }
         });
+    }
+
+    function copyEmailFallback(emailText) {
+        const textArea = document.createElement("textarea");
+        textArea.value = emailText;
+        textArea.setAttribute("readonly", "");
+        textArea.style.position = "fixed";
+        textArea.style.opacity = "0";
+        document.body.appendChild(textArea);
+        textArea.select();
+
+        let copied = false;
+        try {
+            copied = document.execCommand("copy");
+        } catch (error) {
+            copied = false;
+        }
+
+        textArea.remove();
+        if (copied) {
+            copyEmailBtn.textContent = "Copied!";
+            copyEmailBtn.classList.add("copied");
+            showPortfolioToast("Email copied to clipboard");
+            setTimeout(function () {
+                copyEmailBtn.textContent = "Copy Email Address";
+                copyEmailBtn.classList.remove("copied");
+            }, 1800);
+        } else {
+            showPortfolioToast("Unable to copy. Email: " + emailText);
+        }
     }
 
     // 13. CONTACT FORM
