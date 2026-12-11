@@ -24,6 +24,19 @@
 
 <body>
 
+    <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Loading portfolio">
+        <div class="loader-orbit" aria-hidden="true">
+            <span class="loader-orbit-ring loader-orbit-ring-one"></span>
+            <span class="loader-orbit-ring loader-orbit-ring-two"></span>
+            <span class="loader-core"></span>
+        </div>
+        <p class="loader-brand">DHAMODHARAN<span>.</span></p>
+        <p class="loader-status">LOADING PORTFOLIO <span id="loaderPercent">0%</span></p>
+        <div class="loader-progress" aria-hidden="true">
+            <span id="loaderProgress"></span>
+        </div>
+    </div>
+
     <div class="animated-bg">
     <div class="light x1"></div>
     <div class="light x2"></div>
@@ -132,46 +145,6 @@
                     </a>
                 </div>
 
-            </div>
-
-            <div class="hero-image-area reveal-item" id="hero3DStage">
-                <div class="hero-orb-glow" aria-hidden="true"></div>
-                <div class="hero-halo outer-halo" aria-hidden="true"></div>
-                <div class="hero-halo inner-halo" aria-hidden="true"></div>
-
-                <div class="hero-3d-frame" id="hero3DCard">
-                    <div class="profile-card">
-                        <img src="images/about%20image.png.webp"
-                             alt="Dhamodharan G portrait"
-                             class="profile-image"
-                             onerror="this.style.display='none';document.getElementById('profileFallback').style.display='flex';">
-
-                        <div id="profileFallback" class="profile-fallback">
-                            DG
-                        </div>
-
-                        <div class="profile-card-label">
-                            <span aria-hidden="true">✦</span>
-                            Dhamodharan G · Developer
-                        </div>
-                    </div>
-
-                    <div class="floating-card floating-top" data-depth="24">
-                        <span class="badge-tag" aria-hidden="true">⚡</span>
-                        <div>
-                            <strong>C# &amp; ASP.NET MVC</strong>
-                            <small>Backend &amp; Web Systems</small>
-                        </div>
-                    </div>
-
-                    <div class="floating-card floating-bottom" data-depth="-20">
-                        <span class="badge-tag" aria-hidden="true">◈</span>
-                        <div>
-                            <strong>SQL Server &amp; UI</strong>
-                            <small>Scalable Architecture</small>
-                        </div>
-                    </div>
-                </div>
             </div>
 
             <div class="hero-scroll" aria-hidden="true">SCROLL TO EXPLORE ↓</div>
