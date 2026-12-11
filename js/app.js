@@ -4,6 +4,55 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    // Keep the intro visible until the page is ready, then complete the progress.
+    const pageLoader = document.getElementById("pageLoader");
+    const loaderPercent = document.getElementById("loaderPercent");
+    const loaderProgress = document.getElementById("loaderProgress");
+
+    if (pageLoader && loaderPercent && loaderProgress) {
+        document.body.classList.add("is-loading");
+
+        const startedAt = performance.now();
+        let pageLoaded = document.readyState === "complete";
+        let dismissed = false;
+
+        if (!pageLoaded) {
+            window.addEventListener("load", function () {
+                pageLoaded = true;
+            }, { once: true });
+        }
+
+        window.setTimeout(function () {
+            pageLoaded = true;
+        }, 4000);
+
+        function updateLoader(now) {
+            const elapsed = now - startedAt;
+            const percent = pageLoaded
+                ? Math.min(100, 92 + Math.max(0, elapsed - 1000) / 40)
+                : Math.min(92, elapsed / 1100 * 92);
+
+            loaderPercent.textContent = Math.floor(percent) + "%";
+            loaderProgress.style.width = percent + "%";
+
+            if (percent < 100) {
+                window.requestAnimationFrame(updateLoader);
+                return;
+            }
+
+            if (!dismissed) {
+                dismissed = true;
+                window.setTimeout(function () {
+                    pageLoader.classList.add("is-hidden");
+                    pageLoader.setAttribute("aria-hidden", "true");
+                    document.body.classList.remove("is-loading");
+                }, 300);
+            }
+        }
+
+        window.requestAnimationFrame(updateLoader);
+    }
+
 /* CINEMATIC KINETIC CARD REVEAL */
 const motionTargets = document.querySelectorAll(
     ".project-card, .skill-panel, .timeline-item"
@@ -79,42 +128,6 @@ motionTargets.forEach(function (el, idx) {
         }
 
         typeEffect();
-    }
-
-    // 4. INTERACTIVE 3D HERO TILT
-    const heroStage = document.getElementById("hero3DStage");
-    const hero3DCard = document.getElementById("hero3DCard");
-
-    if (heroStage && hero3DCard) {
-        const floatingCards = hero3DCard.querySelectorAll(".floating-card");
-
-        heroStage.addEventListener("mousemove", function (event) {
-            if (window.innerWidth <= 980) return;
-
-            const rect = heroStage.getBoundingClientRect();
-            const nx = ((event.clientX - rect.left) / rect.width) - 0.5;
-            const ny = ((event.clientY - rect.top) / rect.height) - 0.5;
-
-            const rotateY = nx * 16;
-            const rotateX = ny * -14;
-
-            hero3DCard.style.transform =
-                "rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg)";
-
-            floatingCards.forEach(function (badge) {
-                const depth = Number(badge.dataset.depth) || 16;
-                const moveX = (-nx * depth).toFixed(1);
-                const moveY = (-ny * depth).toFixed(1);
-                badge.style.transform = "translate3d(" + moveX + "px, " + moveY + "px, 28px)";
-            });
-        });
-
-        heroStage.addEventListener("mouseleave", function () {
-            hero3DCard.style.transform = "rotateX(0deg) rotateY(0deg)";
-            floatingCards.forEach(function (badge) {
-                badge.style.transform = "translate3d(0px, 0px, 0px)";
-            });
-        });
     }
 
     // 5. CURRENT YEAR
