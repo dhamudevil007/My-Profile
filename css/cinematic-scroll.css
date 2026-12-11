@@ -34,6 +34,31 @@
     filter: blur(0);
 }
 
+/* Let the pointer light sweep across each scene as it enters during scroll. */
+.cinematic-pointer-target {
+    isolation: isolate;
+}
+
+.cinematic-pointer-target::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        380px circle at var(--cinematic-pointer-x, 50%) var(--cinematic-pointer-y, 50%),
+        rgba(192, 132, 252, .14),
+        rgba(56, 189, 248, .045) 42%,
+        transparent 74%
+    );
+    transition: opacity .45s ease;
+}
+
+.cinematic-pointer-target.has-cinematic-pointer::after {
+    opacity: 1;
+}
+
 /* Subtle animation for content inside sections */
 .cinematic-reveal .project-card,
 .cinematic-reveal .skill-card,
@@ -73,6 +98,10 @@
     .cinematic-reveal.is-visible {
         transform: translateY(0) scale(1);
     }
+
+    .cinematic-pointer-target::after {
+        display: none;
+    }
 }
 
 /* Accessibility */
@@ -84,5 +113,9 @@
         filter: none;
         animation: none;
         transition: none;
+    }
+
+    .cinematic-pointer-target::after {
+        display: none;
     }
 }
