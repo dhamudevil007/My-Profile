@@ -2431,7 +2431,7 @@ main > .section {
 }
 
 /* Keep hero content in front */
-.hero > *:not(.particle-blob) {
+.hero > .hero-content {
     position: relative;
     z-index: 2;
 }
@@ -2625,7 +2625,7 @@ body.is-loading {
 }
 
 .hero > .hero-nebula {
-    position: absolute;
+    position: absolute !important;
     z-index: 0;
 }
 

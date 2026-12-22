@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="css/cinematic-scroll.css">
     <link rel="stylesheet" href="css/tech-universe.css">
     <link rel="stylesheet" href="css/immersive-motion.css">
+    <link rel="stylesheet" href="css/rocket-hero.css">
     <script src="js/app.js" defer></script>
     <script type="module" src="js/globe.js"></script>
 </head>
@@ -96,12 +97,41 @@
             <div class="hero-nebula nebula-right" aria-hidden="true"></div>
             <div class="hero-nebula nebula-left" aria-hidden="true"></div>
 
-            <!-- STAGGERED PARTICLE BLOB: keep this INSIDE the hero section -->
-            <div class="particle-blob" id="particleBlob" aria-hidden="true">
-                <div class="particle-core"></div>
-                <div class="particle-ring particle-ring-one"></div>
-                <div class="particle-ring particle-ring-two"></div>
-                <div class="particle-field" id="particleField"></div>
+            <!-- LARGE 3D ROCKET HERO -->
+            <div class="rocket-stage" id="rocketStage" aria-hidden="true">
+                <div class="rocket-aura"></div>
+                <div class="rocket-orbit rocket-orbit-one"></div>
+                <div class="rocket-orbit rocket-orbit-two"></div>
+
+                <div class="rocket-scene">
+                    <div class="rocket">
+                        <div class="rocket-nose"></div>
+                        <div class="rocket-body">
+                            <span class="rocket-window rocket-window-one"></span>
+                            <span class="rocket-window rocket-window-two"></span>
+                            <span class="rocket-panel-line rocket-panel-one"></span>
+                            <span class="rocket-panel-line rocket-panel-two"></span>
+                            <span class="rocket-mark">DG</span>
+                        </div>
+                        <div class="rocket-fin rocket-fin-left"></div>
+                        <div class="rocket-fin rocket-fin-right"></div>
+                        <div class="rocket-engine"></div>
+                    </div>
+
+                    <div class="rocket-fire">
+                        <span class="rocket-flame rocket-flame-outer"></span>
+                        <span class="rocket-flame rocket-flame-middle"></span>
+                        <span class="rocket-flame rocket-flame-core"></span>
+                    </div>
+                    <div class="rocket-trail">
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <div class="rocket-smoke">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
             </div>
 
             <div class="hero-content reveal-item">
@@ -760,14 +790,12 @@
             </div>
         </div>
     </div>
-    <!-- Anime.js must load before the particle animation file -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
-    <script src="js/particle-blob.js" defer></script>
 <!-- 3D Project Showcase -->
 <script src="js/project-showcase.js" defer></script>
  <script src="js/cinematic-scroll.js" defer></script>  
 <script src="js/parallax-3d.js" defer></script>
     <script src="js/tech-universe.js" defer></script>
     <script src="js/immersive-motion.js" defer></script>
+    <script src="js/rocket-scroll.js" defer></script>
 </body>
 </html>
