@@ -8,30 +8,33 @@
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frameId = null;
+    let currentProgress = 0;
+    let targetProgress = 0;
 
-    function updateRocket() {
-        const rect = hero.getBoundingClientRect();
-        const viewportProgress = Math.max(
-            0,
-            Math.min(1, -rect.top / Math.max(1, rect.height - window.innerHeight * 0.25))
+    function getPageProgress() {
+        const maxScroll = Math.max(
+            1,
+            document.documentElement.scrollHeight - window.innerHeight
         );
-        stage.style.setProperty("--rocket-scroll", viewportProgress.toFixed(3));
-        stage.style.setProperty(
-            "--rocket-scroll-y",
-            `${viewportProgress * (window.innerWidth <= 640 ? 55 : 90)}px`
-        );
-        stage.style.setProperty(
-            "--rocket-scale",
-            (window.innerWidth <= 640
-                ? 0.82 + viewportProgress * 0.05
-                : 1 + viewportProgress * 0.07).toFixed(3)
-        );
+        return Math.max(0, Math.min(1, (window.scrollY || window.pageYOffset) / maxScroll));
+    }
+
+    function renderRocket() {
+        currentProgress = targetProgress;
+
+        const mobile = window.innerWidth <= 640;
+        const startPosition = mobile ? 14 : 10;
+        const endPosition = mobile ? 86 : 90;
+        const position = startPosition + (endPosition - startPosition) * currentProgress;
+
+        stage.style.setProperty("--rocket-position", `${position.toFixed(3)}%`);
         frameId = null;
     }
 
     function requestUpdate() {
+        targetProgress = getPageProgress();
         if (frameId === null) {
-            frameId = window.requestAnimationFrame(updateRocket);
+            frameId = window.requestAnimationFrame(renderRocket);
         }
     }
 
@@ -53,7 +56,22 @@
                 stage.style.setProperty("--rocket-pointer-y", "0px");
             });
         }
+    } else {
+        const setReducedMotionPosition = () => {
+            targetProgress = getPageProgress();
+            currentProgress = targetProgress;
+            const mobile = window.innerWidth <= 640;
+            const startPosition = mobile ? 14 : 10;
+            const endPosition = mobile ? 86 : 90;
+            const position = startPosition + (endPosition - startPosition) * currentProgress;
+            stage.style.setProperty("--rocket-position", `${position.toFixed(3)}%`);
+        };
+        window.addEventListener("scroll", setReducedMotionPosition, { passive: true });
+        window.addEventListener("resize", setReducedMotionPosition, { passive: true });
+        setReducedMotionPosition();
     }
 
-    updateRocket();
+    if (!reducedMotion) {
+        requestUpdate();
+    }
 })();

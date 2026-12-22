@@ -1,20 +1,19 @@
 .rocket-stage {
-    --rocket-scroll: 0;
-    --rocket-scroll-y: 0px;
+    --rocket-position: 50%;
     --rocket-scale: 1;
     --rocket-pointer-x: 0px;
     --rocket-pointer-y: 0px;
-    position: absolute;
-    top: 52%;
+    position: fixed;
+    top: var(--rocket-position);
     right: 3%;
     width: min(42vw, 520px);
     height: min(70vh, 650px);
     transform: translate3d(
         var(--rocket-pointer-x),
-        calc(-50% + var(--rocket-pointer-y) - var(--rocket-scroll-y)),
+        calc(-50% + var(--rocket-pointer-y)),
         0
     ) scale(var(--rocket-scale));
-    z-index: 1;
+    z-index: 30;
     pointer-events: none;
     perspective: 1200px;
     transition: transform 0.12s linear;
@@ -381,12 +380,11 @@
         --rocket-scale: 0.82;
         width: 230px;
         height: 320px;
-        top: 610px;
-        bottom: auto;
+        top: var(--rocket-position);
         right: 50%;
         transform: translate3d(
             calc(50% + var(--rocket-pointer-x)),
-            calc(var(--rocket-pointer-y) - var(--rocket-scroll-y)),
+            calc(-50% + var(--rocket-pointer-y)),
             0
         ) scale(var(--rocket-scale));
         opacity: 0.7;
